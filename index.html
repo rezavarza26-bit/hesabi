@@ -576,20 +576,39 @@
     return { gy, gm, gd };
   }
 
-  function toJalaliYM(isoDate) {
-    const [y, m, d] = (isoDate || new Date().toISOString().slice(0, 10)).split('-').map(Number);
-    const { jy, jm } = gregorianToJalali(y || 2026, m || 1, d || 1);
+  // تاریخ‌ها در نسخه‌های قدیمی ممکن است میلادی (YYYY-MM-DD) یا شمسی باشند.
+  // سال‌های شمسی مستقیماً خوانده می‌شوند تا دوباره به‌عنوان تاریخ میلادی تبدیل نشوند.
+  function localTodayISO() {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+
+  function parseStoredDate(value) {
+    const parts = String(value || localTodayISO()).trim().replaceAll('/', '-').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(n => !Number.isInteger(n) || n <= 0)) {
+      return { y: Number(localTodayISO().slice(0, 4)), m: Number(localTodayISO().slice(5, 7)), d: Number(localTodayISO().slice(8, 10)), calendar: 'gregorian' };
+    }
+    const [y, m, d] = parts;
+    if (m < 1 || m > 12 || d < 1 || d > 31) {
+      return { y: Number(localTodayISO().slice(0, 4)), m: Number(localTodayISO().slice(5, 7)), d: Number(localTodayISO().slice(8, 10)), calendar: 'gregorian' };
+    }
+    return { y, m, d, calendar: y >= 1200 && y <= 1600 ? 'jalali' : 'gregorian' };
+  }
+
+  function toJalaliYM(dateValue) {
+    const { y, m, d, calendar } = parseStoredDate(dateValue);
+    const { jy, jm } = calendar === 'jalali' ? { jy: y, jm: m } : gregorianToJalali(y, m, d);
     return { jy, jm, key: `${jy}-${String(jm).padStart(2, '0')}` };
   }
 
-  function formatJalaliDate(isoDate) {
-    const [y, m, d] = (isoDate || new Date().toISOString().slice(0, 10)).split('-').map(Number);
-    const { jy, jm, jd } = gregorianToJalali(y || 2026, m || 1, d || 1);
+  function formatJalaliDate(dateValue) {
+    const { y, m, d, calendar } = parseStoredDate(dateValue);
+    const { jy, jm, jd } = calendar === 'jalali' ? { jy: y, jm: m, jd: d } : gregorianToJalali(y, m, d);
     return `${jy.toLocaleString('fa-IR', { useGrouping: false })}/${String(jm).padStart(2, '0')}/${String(jd).padStart(2, '0')}`;
   }
 
   function initJalaliDatePicker(isoDate) {
-    const [y, m, d] = (isoDate || new Date().toISOString().slice(0, 10)).split('-').map(Number);
+    const [y, m, d] = (isoDate || localTodayISO()).split('-').map(Number);
     const { jy, jm, jd } = gregorianToJalali(y || 2026, m || 1, d || 1);
 
     const daySel = document.getElementById('tx-j-day');
@@ -627,7 +646,7 @@
   }
 
   function getDefaultData() {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localTodayISO();
     return {
       budget: 20000000,
       transactions: [
@@ -645,7 +664,7 @@
   }
 
   let state = loadData();
-  let activeMonthKey = toJalaliYM(new Date().toISOString().slice(0, 10)).key;
+  let activeMonthKey = toJalaliYM(localTodayISO()).key;
 
   function loadData() {
     try {
@@ -714,7 +733,7 @@
 
   function openTxModal(type = 'expense') {
     document.getElementById('tx-type').value = type;
-    initJalaliDatePicker(new Date().toISOString().slice(0, 10));
+    initJalaliDatePicker(localTodayISO());
     openModal('txModal');
   }
 
@@ -780,7 +799,7 @@
     const inst = state.installments.find(i => i.id === id);
     if (!inst || inst.paidMonths >= inst.totalMonths) return;
     inst.paidMonths += 1;
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localTodayISO();
     state.transactions.unshift({
       id: Date.now(), type: 'expense',
       title: `پرداخت قسط: ${inst.title} (${inst.paidMonths}/${inst.totalMonths})`,
@@ -848,7 +867,7 @@
     });
     state.splits.unshift({
       id: Date.now(), title, totalAmount, payer, participants: checked, share,
-      date: new Date().toISOString().slice(0, 10)
+      date: localTodayISO()
     });
     saveData();
     e.target.reset();
