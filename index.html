@@ -1,3 +1,3032 @@
+مکالمه با Gemini
+
+    تم تاریک کاملاً مشکی، بدون سورمه‌ای و آبی.
+    دسته‌بندی «مسکن» به «خانه» تغییر کند.
+    سایر امکانات و اطلاعات حساب‌یار دست‌نخورده بمانند.
+
+فایل hesabyar_finance_app_v2.html بررسی شد
+. دو تغییر درخواستی شما عبارت‌اند از:   
+hesabyar_finance_app_v2.html
+
+    تغییر تم تاریک (body.dark) به حالت کاملاً مشکی (پالت خنثی مشکی و خاکستری تیره بدون هیچ رنگ سورمه‌ای یا آبی).
+
+    تغییر نام دسته‌بندی «مسکن» به «خانه» در لیست CATEGORIES.
+
+    حفظ کامل سایر امکانات، داده‌ها و ساختار برنامه.
+
+در ادامه می‌توانید کد کامل و به‌روزرسانی‌شده را به‌عنوان یک فایل HTML جدید (یا جایگزین فایل فعلی) ذخیره کنید و در مرورگر باز کنید:
+HTML
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حساب‌یار | مدیریت مالی شخصی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --primary-dark: #4338ca;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-height) + 24px);
+    }
+
+    .app-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 4px 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #7c3aed);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--surface-2);
+    }
+    .btn-success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .btn-success:hover {
+      background: #d1fae5;
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    /* Bottom / Top Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 40;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.03);
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 8px;
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 4px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: 12px;
+      transition: color 0.15s;
+    }
+    .nav-item.active {
+      color: var(--primary);
+    }
+    .nav-item .icon {
+      font-size: 1.25rem;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      margin-bottom: 0;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .stat-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning); }
+    .text-primary { color: var(--primary); }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .progress-bar.danger { background: var(--danger); }
+    .progress-bar.warning { background: var(--warning); }
+    .progress-bar.success { background: var(--success); }
+
+    /* Lists */
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .item-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+    .item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .item-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .item-right {
+      text-align: left;
+      flex-shrink: 0;
+    }
+    .item-amount {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .badge-primary { background: var(--primary-light); color: var(--primary); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+    /* Filters */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+    .filter-bar input { flex: 1; min-width: 160px; }
+    .filter-bar select { width: auto; min-width: 130px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .checkbox-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .checkbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .checkbox-pill input {
+      width: auto;
+    }
+
+    /* Bar chart */
+    .cat-bar-row {
+      margin-bottom: 10px;
+    }
+    .cat-bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .brand-logo { width:48px; height:48px; border-radius:16px; background:transparent; box-shadow:0 8px 20px rgba(79,70,229,.24); overflow:hidden; }
+    .brand-logo svg { width:100%; height:100%; display:block; }
+    .header-actions { align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+    .theme-toggle { white-space:nowrap; }
+    .pie-chart-wrap { border-top:1px solid var(--border); margin-top:18px; padding-top:16px; }
+    .pie-title { margin-bottom:12px; }
+    .pie-chart-content { display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; }
+    .pie-donut { width:156px; height:156px; border-radius:50%; position:relative; flex:0 0 156px; box-shadow:inset 0 0 0 1px rgba(100,116,139,.12); }
+    .pie-donut::after { content:""; position:absolute; inset:31px; border-radius:50%; background:var(--surface); box-shadow:0 2px 12px rgba(0,0,0,.06); }
+    .pie-center { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
+    .pie-center strong { font-size:.9rem; }
+    .pie-center span { color:var(--text-muted); font-size:.68rem; }
+    .pie-legend { min-width:140px; flex:1; }
+    .pie-legend-row { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.76rem; margin:7px 0; }
+    .pie-legend-name { display:flex; align-items:center; gap:7px; min-width:0; }
+    .pie-swatch { width:10px; height:10px; border-radius:3px; flex:0 0 10px; }
+
+    /* تم تاریک کاملاً مشکی (بدون سورمه‌ای و آبی) */
+    body.dark {
+      --bg:#000000;
+      --surface:#0a0a0a;
+      --surface-2:#141414;
+      --primary:#a855f7;
+      --primary-light:#1f1629;
+      --primary-dark:#9333ea;
+      --success:#22c55e;
+      --success-bg:#0d1f14;
+      --danger:#ef4444;
+      --danger-bg:#220e0e;
+      --warning:#f59e0b;
+      --warning-bg:#221807;
+      --text:#f5f5f5;
+      --text-muted:#9ca3af;
+      --border:#262626;
+      --shadow:0 8px 26px rgba(0,0,0,.6);
+    }
+    body.dark .bottom-nav { background:rgba(10,10,10,.96); border-top-color:#262626; }
+    body.dark .card { border-color:var(--border); }
+    body.dark .btn-outline { background:var(--surface-2); }
+    body.dark .btn-success:hover { background:#14301f; }
+    body.dark .btn-danger:hover { background:#351515; }
+    body.dark .modal-backdrop { background:rgba(0,0,0,.82); }
+    body.dark .pie-donut::after { box-shadow:0 2px 12px rgba(0,0,0,.5); }
+    body.dark .modal { border:1px solid var(--border); }
+
+    @media (max-width:480px) {
+      .brand h1 { font-size:1.08rem; }
+      .brand p { font-size:.68rem; }
+      .brand-logo { width:43px; height:43px; }
+      .header-actions { gap:5px; }
+      .header-actions .btn { padding:8px 9px; font-size:.72rem; }
+      .pie-chart-content { gap:12px; }
+      .pie-donut { width:138px; height:138px; flex-basis:138px; }
+      .pie-donut::after { inset:27px; }
+    }
+
+    .category-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    .category-tile { min-width:0; border:1px solid var(--border); border-radius:14px; padding:12px 6px; background:var(--surface-2); color:var(--text); text-align:center; cursor:pointer; }
+    .category-tile .cat-icon { display:block; font-size:1.35rem; margin-bottom:6px; }
+    .category-tile .cat-name { display:block; font-size:.72rem; line-height:1.5; }
+    .category-tile:active { transform:scale(.97); }
+    @media(max-width:420px){ .category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;} }
+  </style>
+
+  <meta name="application-name" content="حساب‌یار">
+  <meta name="apple-mobile-web-app-title" content="حساب‌یار">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
+</head>
+<body>
+
+<div class="app-container">
+  <header>
+    <div class="brand">
+      <div class="brand-logo" aria-label="لوگوی حساب‌یار">
+        <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+          <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs>
+          <rect x="2" y="2" width="44" height="44" rx="15" fill="url(#logoGrad)"/>
+          <path d="M12 17.5h23a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1-2.5 2.5H13a3 3 0 0 1-3-3V16a4 4 0 0 1 4-4h18" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 19h27v8h-8a4 4 0 0 1 0-8" fill="none" stroke="white" stroke-width="2.8" stroke-linejoin="round"/>
+          <circle cx="30" cy="23" r="1.7" fill="white"/>
+          <path d="m18 8 1.5 3.5L23 13l-3.5 1.5L18 18l-1.5-3.5L13 13l3.5-1.5z" fill="#fde68a"/>
+        </svg>
+      </div>
+      <div>
+        <h1>حساب‌یار</h1>
+        <p>همراه هوشمند مدیریت پول و حساب‌وکتاب</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline btn-sm theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="تغییر تم">🌙 تم تاریک</button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('txModal')">+ ثبت هزینه</button>
+    </div>
+  </header>
+
+  <!-- VIEW: DASHBOARD -->
+  <section id="view-dashboard" class="view active">
+    <div class="grid-3">
+      <div class="card stat-card">
+        <div class="stat-label">هزینه این ماه</div>
+        <div class="stat-value text-danger" id="dash-expense">۰ تومان</div>
+        <div class="stat-sub" id="dash-tx-count">۰ تراکنش ثبت‌شده</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">درآمد این ماه</div>
+        <div class="stat-value text-success" id="dash-income">۰ تومان</div>
+        <div class="stat-sub" id="dash-net">تراز: ۰ تومان</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">مانده حساب دوستان</div>
+        <div class="stat-value text-primary" id="dash-friends-net">۰ تومان</div>
+        <div class="stat-sub" id="dash-friends-sub">تسویه‌شده</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">سقف بودجه ماهانه</div>
+        <span class="badge badge-primary" id="dash-budget-pct">۰٪</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--text-muted);">
+        <span id="dash-budget-used">مصرف‌شده: ۰</span>
+        <span id="dash-budget-limit">سقف: ۰</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="dash-budget-bar" style="width: 0%;"></div>
+      </div>
+      <div style="font-size:0.78rem; color:var(--text-muted);" id="dash-budget-rem">باقیمانده بودجه: ۰ تومان</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-header">
+          <div class="section-title">هزینه‌ها بر اساس دسته‌بندی</div>
+        </div>
+        <div id="dash-cat-chart"></div>
+        <div class="pie-chart-wrap">
+          <div class="section-title pie-title">نمای کلی سهم هزینه‌ها</div>
+          <div id="dash-pie-chart" class="pie-chart-content"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-header">
+          <div class="section-title">اقساط نزدیک و فعال</div>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('installments')">مدیریت</button>
+        </div>
+        <div id="dash-installments-list"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="section-header">
+        <div class="section-title">آخرین تراکنش‌ها</div>
+        <button class="btn btn-outline btn-sm" onclick="switchTab('transactions')">مشاهده همه</button>
+      </div>
+      <div id="dash-recent-tx"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: TRANSACTIONS -->
+  <section id="view-transactions" class="view">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">همه تراکنش‌ها</div>
+        <button class="btn btn-primary btn-sm" onclick="openModal('txModal')">+ تراکنش جدید</button>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="tx-search" placeholder="جستجو در عنوان یا یادداشت..." oninput="renderTransactions()">
+        <select id="tx-filter-type" onchange="renderTransactions()">
+          <option value="all">همه نوع‌ها</option>
+          <option value="expense">فقط هزینه‌ها</option>
+          <option value="income">فقط درآمدها</option>
+        </select>
+        <select id="tx-filter-cat" onchange="renderTransactions()">
+          <option value="all">همه دسته‌ها</option>
+        </select>
+      </div>
+      <div id="tx-list"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: INSTALLMENTS -->
+  <section id="view-installments" class="view">
+    <div class="grid-2">
+      <div class="card stat-card">
+        <div class="stat-label">جمع مبلغ اقساط ماهانه فعال</div>
+        <div class="stat-value text-warning" id="inst-monthly-total">۰ تومان</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">کل بدهی باقیمانده اقساط</div>
+        <div class="stat-value text-danger" id="inst-remaining-total">۰ تومان</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">لیست اقساط و وام‌ها</div>
+        <button class="btn btn-primary btn-sm" onclick="openModal('instModal')">+ قسط جدید</button>
+      </div>
+      <div id="inst-list"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: FRIENDS & SPLITS -->
+  <section id="view-friends" class="view">
+    <div class="grid-2">
+      <div class="card stat-card">
+        <div class="stat-label">طلب شما از دوستان</div>
+        <div class="stat-value text-success" id="fr-total-owed-to-me">۰ تومان</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">بدهی شما به دوستان</div>
+        <div class="stat-value text-danger" id="fr-total-i-owe">۰ تومان</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">دوست‌ها و تسویه حساب</div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="openModal('friendModal')">+ دوست جدید</button>
+          <button class="btn btn-primary btn-sm" onclick="openSplitModal()">+ تقسیم دنگ</button>
+        </div>
+      </div>
+      <div id="friends-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">تاریخچه دنگ‌ها و حساب‌های مشترک</div>
+      </div>
+      <div id="splits-list"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: SETTINGS -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">تنظیمات بودجه ماهانه</div>
+      </div>
+      <div class="form-group">
+        <label>سقف بودجه هزینه ماهانه (تومان)</label>
+        <input type="number" id="setting-budget" placeholder="مثلاً 15000000">
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()">ذخیره سقف بودجه</button>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">پشتیبان‌گیری و مدیریت داده‌ها</div>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">
+        تمام اطلاعات شما به‌صورت محلی روی همین مرورگر (localStorage) ذخیره می‌شود و به هیچ سروری ارسال نمی‌گردد.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="exportData()">📥 خروجی پشتیبان (JSON)</button>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          📤 بازیابی از فایل JSON
+          <input type="file" accept=".json" style="display:none;" onchange="importData(event)">
+        </label>
+        <button class="btn btn-danger" onclick="resetDemoData()">بازنشانی به داده‌های نمونه</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <span class="icon">🏠</span>
+      <span>خانه</span>
+    </button>
+    <button class="nav-item" data-tab="transactions" onclick="switchTab('transactions')">
+      <span class="icon">💸</span>
+      <span>هزینه‌ها</span>
+    </button>
+    <button class="nav-item" data-tab="installments" onclick="switchTab('installments')">
+      <span class="icon">🗓️</span>
+      <span>اقساط‌ها</span>
+    </button>
+    <button class="nav-item" data-tab="friends" onclick="switchTab('friends')">
+      <span class="icon">👥</span>
+      <span>دوست‌ها</span>
+    </button>
+    <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+      <span class="icon">⚙️</span>
+      <span>بودجه</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MODAL: ADD TRANSACTION -->
+<div class="modal-backdrop" id="txModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">ثبت تراکنش جدید</div>
+      <button class="close-btn" onclick="closeModal('txModal')">×</button>
+    </div>
+    <form onsubmit="addTransaction(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>نوع</label>
+          <select id="tx-type">
+            <option value="expense">هزینه</option>
+            <option value="income">درآمد</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>مبلغ (تومان)</label>
+          <input type="number" id="tx-amount" required min="1" placeholder="مثلاً 250000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>عنوان</label>
+        <input type="text" id="tx-title" required placeholder="مثلاً خرید سوپرمارکت">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>دسته‌بندی</label>
+          <select id="tx-cat"></select>
+        </div>
+        <div class="form-group">
+          <label>تاریخ</label>
+          <input type="date" id="tx-date" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>یادداشت (اختیاری)</label>
+        <input type="text" id="tx-note" placeholder="توضیحات بیشتر...">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">ثبت تراکنش</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADD INSTALLMENT -->
+<div class="modal-backdrop" id="instModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">ثبت قسط / وام جدید</div>
+      <button class="close-btn" onclick="closeModal('instModal')">×</button>
+    </div>
+    <form onsubmit="addInstallment(event)">
+      <div class="form-group">
+        <label>عنوان قسط یا وام</label>
+        <input type="text" id="inst-title" required placeholder="مثلاً قسط گوشی موبایل">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>مبلغ هر قسط (تومان)</label>
+          <input type="number" id="inst-amount" required min="1" placeholder="مثلاً 2000000">
+        </div>
+        <div class="form-group">
+          <label>روز سررسید در ماه</label>
+          <input type="number" id="inst-due-day" required min="1" max="31" value="5">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>تعداد کل اقساط</label>
+          <input type="number" id="inst-total-months" required min="1" value="12">
+        </div>
+        <div class="form-group">
+          <label>تعداد پرداخت‌شده تا الان</label>
+          <input type="number" id="inst-paid-months" required min="0" value="0">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">ذخیره قسط</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ADD FRIEND -->
+<div class="modal-backdrop" id="friendModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">افزودن دوست جدید</div>
+      <button class="close-btn" onclick="closeModal('friendModal')">×</button>
+    </div>
+    <form onsubmit="addFriend(event)">
+      <div class="form-group">
+        <label>نام دوست</label>
+        <input type="text" id="friend-name" required placeholder="مثلاً علی رضایی">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">افزودن</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: SPLIT BILL -->
+<div class="modal-backdrop" id="splitModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">ثبت هزینه مشترک (دنگ)</div>
+      <button class="close-btn" onclick="closeModal('splitModal')">×</button>
+    </div>
+    <form onsubmit="addSplit(event)">
+      <div class="form-group">
+        <label>عنوان هزینه مشترک</label>
+        <input type="text" id="split-title" required placeholder="مثلاً شام رستوران">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>مبلغ کل (تومان)</label>
+          <input type="number" id="split-amount" required min="1" placeholder="مثلاً 900000">
+        </div>
+        <div class="form-group">
+          <label>چه کسی پرداخت کرد؟</label>
+          <select id="split-payer"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>افراد حاضر در دنگ (تقسیم مساوی):</label>
+        <div class="checkbox-list" id="split-participants"></div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">محاسبه و ثبت دنگ</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'hesabyar_app_data_v1';
+
+  const CATEGORIES = [
+    { id: 'home', name: 'خانه', icon: '🏠' },
+    { id: 'transport', name: 'حمل‌ونقل', icon: '🚙' },
+    { id: 'food', name: 'غذا و نوشیدنی', icon: '🍽️' },
+    { id: 'health', name: 'سلامت و زیبایی', icon: '💗' },
+    { id: 'shopping', name: 'خرید', icon: '🛍️' },
+    { id: 'bills', name: 'قبوض و اشتراک‌ها', icon: '🧾' },
+    { id: 'travel', name: 'سفر', icon: '✈️' },
+    { id: 'education', name: 'آموزش', icon: '🎓' },
+    { id: 'leisure', name: 'تفریح و سرگرمی', icon: '🎉' },
+    { id: 'savings', name: 'پس‌انداز و سرمایه‌گذاری', icon: '🌱' },
+    { id: 'gifts', name: 'هدیه و خیریه', icon: '🎁' },
+    { id: 'family', name: 'خانواده', icon: '👨‍👩‍👧‍👦' },
+    { id: 'business', name: 'کار و کسب‌وکار', icon: '💼' },
+    { id: 'repairs', name: 'تعمیرات', icon: '🛠️' },
+    { id: 'installment', name: 'اقساط و وام', icon: '🗓️' },
+    { id: 'salary', name: 'حقوق و درآمد', icon: '💰' },
+    { id: 'other', name: 'متفرقه', icon: '📌' }
+  ];
+
+  function getDefaultData() {
+    const today = new Date().toISOString().slice(0, 10);
+    return {
+      budget: 20000000,
+      transactions: [
+        { id: 1, type: 'income', title: 'حقوق ماهانه', amount: 25000000, cat: 'salary', date: today, note: '' },
+        { id: 2, type: 'expense', title: 'خرید سوپرمارکت', amount: 850000, cat: 'food', date: today, note: 'میوه و لبنیات' },
+        { id: 3, type: 'expense', title: 'تاکسی اینترنتی', amount: 180000, cat: 'transport', date: today, note: '' },
+        { id: 4, type: 'expense', title: 'اینترنت و موبایل', amount: 320000, cat: 'bills', date: today, note: '' }
+      ],
+      installments: [
+        { id: 1, title: 'قسط گوشی موبایل', monthlyAmount: 2500000, totalMonths: 12, paidMonths: 4, dueDay: 5 },
+        { id: 2, title: 'وام بانک', monthlyAmount: 3200000, totalMonths: 24, paidMonths: 10, dueDay: 15 }
+      ],
+      friends: [
+        { id: 1, name: 'سارا', balance: 350000 },
+        { id: 2, name: 'محمد', balance: -150000 }
+      ],
+      splits: [
+        { id: 1, title: 'کافه با دوستان', totalAmount: 700000, payer: 'me', participants: ['me', '1'], share: 350000, date: today }
+      ]
+    };
+  }
+
+  let state = loadData();
+
+  function applyTheme(theme) {
+    document.body.classList.toggle('dark', theme === 'dark');
+    const btn = document.getElementById('theme-toggle');
+    if (btn) btn.innerHTML = theme === 'dark' ? '☀️ تم روشن' : '🌙 تم تاریک';
+    try { localStorage.setItem('hesabyar-theme', theme); } catch (e) {}
+  }
+
+  function toggleTheme() {
+    applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+  }
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return getDefaultData();
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function formatMoney(num) {
+    const abs = Math.abs(Math.round(num || 0)).toLocaleString('fa-IR');
+    return (num < 0 ? '-' : '') + abs + ' تومان';
+  }
+
+  function getCat(id) {
+    return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + tab).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => {
+      n.classList.toggle('active', n.dataset.tab === tab);
+    });
+    renderAll();
+  }
+
+  function openModal(id) {
+    if (id === 'txModal') {
+      document.getElementById('tx-date').value = new Date().toISOString().slice(0, 10);
+    }
+    document.getElementById(id).classList.add('open');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function initSelects() {
+    const txCat = document.getElementById('tx-cat');
+    const filterCat = document.getElementById('tx-filter-cat');
+    txCat.innerHTML = '';
+    filterCat.innerHTML = '<option value="all">همه دسته‌ها</option>';
+    CATEGORIES.forEach(c => {
+      txCat.innerHTML += `<option value="${c.id}">${c.icon} ${c.name}</option>`;
+      filterCat.innerHTML += `<option value="${c.id}">${c.icon} ${c.name}</option>`;
+    });
+  }
+
+  function addTransaction(e) {
+    e.preventDefault();
+    const tx = {
+      id: Date.now(),
+      type: document.getElementById('tx-type').value,
+      title: document.getElementById('tx-title').value.trim(),
+      amount: Number(document.getElementById('tx-amount').value),
+      cat: document.getElementById('tx-cat').value,
+      date: document.getElementById('tx-date').value,
+      note: document.getElementById('tx-note').value.trim()
+    };
+    state.transactions.unshift(tx);
+    saveData();
+    e.target.reset();
+    closeModal('txModal');
+    renderAll();
+  }
+
+  function deleteTransaction(id) {
+    state.transactions = state.transactions.filter(t => t.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function addInstallment(e) {
+    e.preventDefault();
+    const inst = {
+      id: Date.now(),
+      title: document.getElementById('inst-title').value.trim(),
+      monthlyAmount: Number(document.getElementById('inst-amount').value),
+      totalMonths: Number(document.getElementById('inst-total-months').value),
+      paidMonths: Number(document.getElementById('inst-paid-months').value),
+      dueDay: Number(document.getElementById('inst-due-day').value)
+    };
+    state.installments.push(inst);
+    saveData();
+    e.target.reset();
+    closeModal('instModal');
+    renderAll();
+  }
+
+  function payInstallment(id) {
+    const inst = state.installments.find(i => i.id === id);
+    if (!inst || inst.paidMonths >= inst.totalMonths) return;
+    inst.paidMonths += 1;
+    state.transactions.unshift({
+      id: Date.now(),
+      type: 'expense',
+      title: `پرداخت قسط: ${inst.title} (${inst.paidMonths}/${inst.totalMonths})`,
+      amount: inst.monthlyAmount,
+      cat: 'installment',
+      date: new Date().toISOString().slice(0, 10),
+      note: 'ثبت خودکار از بخش اقساط'
+    });
+    saveData();
+    renderAll();
+  }
+
+  function deleteInstallment(id) {
+    state.installments = state.installments.filter(i => i.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function addFriend(e) {
+    e.preventDefault();
+    const name = document.getElementById('friend-name').value.trim();
+    if (!name) return;
+    state.friends.push({ id: Date.now(), name, balance: 0 });
+    saveData();
+    e.target.reset();
+    closeModal('friendModal');
+    renderAll();
+  }
+
+  function settleFriend(id) {
+    const f = state.friends.find(x => x.id === id);
+    if (!f) return;
+    f.balance = 0;
+    saveData();
+    renderAll();
+  }
+
+  function deleteFriend(id) {
+    state.friends = state.friends.filter(x => x.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function openSplitModal() {
+    const payerSel = document.getElementById('split-payer');
+    const partsDiv = document.getElementById('split-participants');
+    payerSel.innerHTML = '<option value="me">خودم</option>';
+    partsDiv.innerHTML = `<label class="checkbox-pill"><input type="checkbox" value="me" checked> خودم</label>`;
+    state.friends.forEach(f => {
+      payerSel.innerHTML += `<option value="${f.id}">${f.name}</option>`;
+      partsDiv.innerHTML += `<label class="checkbox-pill"><input type="checkbox" value="${f.id}" checked> ${f.name}</label>`;
+    });
+    openModal('splitModal');
+  }
+
+  function addSplit(e) {
+    e.preventDefault();
+    const title = document.getElementById('split-title').value.trim();
+    const totalAmount = Number(document.getElementById('split-amount').value);
+    const payer = document.getElementById('split-payer').value;
+    const checked = Array.from(document.querySelectorAll('#split-participants input:checked')).map(c => c.value);
+    if (checked.length === 0) return;
+
+    const share = totalAmount / checked.length;
+
+    checked.forEach(pid => {
+      if (pid === payer) return;
+      if (payer === 'me') {
+        const f = state.friends.find(x => String(x.id) === pid);
+        if (f) f.balance += share;
+      } else if (pid === 'me') {
+        const f = state.friends.find(x => String(x.id) === payer);
+        if (f) f.balance -= share;
+      }
+    });
+
+    state.splits.unshift({
+      id: Date.now(),
+      title,
+      totalAmount,
+      payer,
+      participants: checked,
+      share,
+      date: new Date().toISOString().slice(0, 10)
+    });
+
+    saveData();
+    e.target.reset();
+    closeModal('splitModal');
+    renderAll();
+  }
+
+  function saveSettings() {
+    const val = Number(document.getElementById('setting-budget').value);
+    if (val > 0) {
+      state.budget = val;
+      saveData();
+      renderAll();
+      alert('سقف بودجه با موفقیت ذخیره شد.');
+    }
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'hesabyar-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const parsed = JSON.parse(evt.target.result);
+        if (parsed && Array.isArray(parsed.transactions)) {
+          state = parsed;
+          saveData();
+          renderAll();
+          alert('داده‌ها با موفقیت بازیابی شدند.');
+        }
+      } catch (err) {
+        alert('فایل JSON معتبر نیست.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function resetDemoData() {
+    if (confirm('آیا از بازنشانی تمام داده‌ها به حالت نمونه مطمئن هستید؟')) {
+      state = getDefaultData();
+      saveData();
+      renderAll();
+    }
+  }
+
+  function renderDashboard() {
+    const totalExpense = state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+    const totalIncome = state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+    const netFriends = state.friends.reduce((s, f) => s + f.balance, 0);
+
+    document.getElementById('dash-expense').textContent = formatMoney(totalExpense);
+    document.getElementById('dash-tx-count').textContent = `${state.transactions.length.toLocaleString('fa-IR')} تراکنش ثبت‌شده`;
+    document.getElementById('dash-income').textContent = formatMoney(totalIncome);
+    document.getElementById('dash-net').textContent = `تراز: ${formatMoney(totalIncome - totalExpense)}`;
+
+    const frNetEl = document.getElementById('dash-friends-net');
+    frNetEl.textContent = formatMoney(netFriends);
+    frNetEl.className = 'stat-value ' + (netFriends > 0 ? 'text-success' : netFriends < 0 ? 'text-danger' : 'text-primary');
+    document.getElementById('dash-friends-sub').textContent = netFriends > 0 ? 'طلب شما بیشتر است' : netFriends < 0 ? 'بدهی شما بیشتر است' : 'همه تسویه هستند';
+
+    const pct = state.budget > 0 ? Math.min(100, Math.round((totalExpense / state.budget) * 100)) : 0;
+    document.getElementById('dash-budget-pct').textContent = pct.toLocaleString('fa-IR') + '٪';
+    document.getElementById('dash-budget-used').textContent = `مصرف‌شده: ${formatMoney(totalExpense)}`;
+    document.getElementById('dash-budget-limit').textContent = `سقف: ${formatMoney(state.budget)}`;
+    const bar = document.getElementById('dash-budget-bar');
+    bar.style.width = pct + '%';
+    bar.className = 'progress-bar ' + (pct >= 90 ? 'danger' : pct >= 70 ? 'warning' : 'success');
+    const rem = state.budget - totalExpense;
+    document.getElementById('dash-budget-rem').textContent = rem >= 0
+      ? `باقیمانده بودجه: ${formatMoney(rem)}`
+      : `از سقف بودجه ${formatMoney(Math.abs(rem))} عبور کرده‌اید!`;
+
+    const catTotals = {};
+    state.transactions.filter(t => t.type === 'expense').forEach(t => {
+      catTotals[t.cat] = (catTotals[t.cat] || 0) + t.amount;
+    });
+    const catDiv = document.getElementById('dash-cat-chart');
+    const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+    if (entries.length === 0) {
+      catDiv.innerHTML = '<div class="empty-state">هنوز هزینه‌ای ثبت نشده است.</div>';
+    } else {
+      catDiv.innerHTML = entries.slice(0, 5).map(([cid, amt]) => {
+        const c = getCat(cid);
+        const cpct = totalExpense > 0 ? Math.round((amt / totalExpense) * 100) : 0;
+        return `
+          <div class="cat-bar-row">
+            <div class="cat-bar-header">
+              <span>${c.icon} ${c.name}</span>
+              <span>${formatMoney(amt)} (${cpct.toLocaleString('fa-IR')}٪)</span>
+            </div>
+            <div class="progress-wrap" style="margin:0; height:8px;">
+              <div class="progress-bar" style="width:${cpct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const pieDiv = document.getElementById('dash-pie-chart');
+    if (!entries.length || totalExpense <= 0) {
+      pieDiv.innerHTML = '<div class="empty-state">برای نمایش نمودار، ابتدا هزینه‌ای ثبت کنید.</div>';
+    } else {
+      const palette = ['#a855f7','#22c55e','#f59e0b','#ef4444','#eab308','#ec4899','#84cc16','#f97316'];
+      let angle = 0;
+      const slices = entries.map(([cid, amt], idx) => {
+        const sweep = (amt / totalExpense) * 360;
+        const start = angle; angle += sweep;
+        return { cid, amt, pct: Math.round((amt / totalExpense) * 100), color: palette[idx % palette.length], start, end: angle };
+      });
+      const gradient = slices.map(x => `${x.color} ${x.start}deg ${x.end}deg`).join(', ');
+      pieDiv.innerHTML = `
+        <div class="pie-donut" style="background:conic-gradient(${gradient})">
+          <div class="pie-center"><strong>${formatMoney(totalExpense).replace(' تومان','')}</strong><span>کل هزینه‌ها</span></div>
+        </div>
+        <div class="pie-legend">
+          ${slices.map(x => {
+            const c = getCat(x.cid);
+            return `<div class="pie-legend-row"><span class="pie-legend-name"><i class="pie-swatch" style="background:${x.color}"></i><span>${c.icon} ${c.name}</span></span><strong>${x.pct.toLocaleString('fa-IR')}٪</strong></div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    const instDiv = document.getElementById('dash-installments-list');
+    const activeInst = state.installments.filter(i => i.paidMonths < i.totalMonths);
+    if (activeInst.length === 0) {
+      instDiv.innerHTML = '<div class="empty-state">قسط فعالی ندارید.</div>';
+    } else {
+      instDiv.innerHTML = activeInst.slice(0, 3).map(i => `
+        <div class="list-item">
+          <div class="item-left">
+            <div class="item-icon">🗓️</div>
+            <div>
+              <div class="item-title">${i.title}</div>
+              <div class="item-meta">سررسید روز ${i.dueDay.toLocaleString('fa-IR')} • ${i.paidMonths.toLocaleString('fa-IR')} از ${i.totalMonths.toLocaleString('fa-IR')}</div>
+            </div>
+          </div>
+          <div class="item-right">
+            <div class="item-amount text-warning">${formatMoney(i.monthlyAmount)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const recDiv = document.getElementById('dash-recent-tx');
+    if (state.transactions.length === 0) {
+      recDiv.innerHTML = '<div class="empty-state">تراکنشی ثبت نشده است.</div>';
+    } else {
+      recDiv.innerHTML = state.transactions.slice(0, 4).map(t => txRowHtml(t, false)).join('');
+    }
+  }
+
+  function txRowHtml(t, showDelete) {
+    const c = getCat(t.cat);
+    const isExp = t.type === 'expense';
+    return `
+      <div class="list-item">
+        <div class="item-left">
+          <div class="item-icon">${c.icon}</div>
+          <div>
+            <div class="item-title">${t.title}</div>
+            <div class="item-meta">${c.name} • ${t.date}${t.note ? ' • ' + t.note : ''}</div>
+          </div>
+        </div>
+        <div class="item-right" style="display:flex; align-items:center; gap:10px;">
+          <div class="item-amount ${isExp ? 'text-danger' : 'text-success'}">${isExp ? '-' : '+'}${formatMoney(t.amount)}</div>
+          ${showDelete ? `<button class="btn btn-danger btn-sm" onclick="deleteTransaction(${t.id})">حذف</button>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTransactions() {
+    const q = (document.getElementById('tx-search').value || '').toLowerCase();
+    const fType = document.getElementById('tx-filter-type').value;
+    const fCat = document.getElementById('tx-filter-cat').value;
+
+    const filtered = state.transactions.filter(t => {
+      if (fType !== 'all' && t.type !== fType) return false;
+      if (fCat !== 'all' && t.cat !== fCat) return false;
+      if (q && !(t.title.toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    const el = document.getElementById('tx-list');
+    el.innerHTML = filtered.length
+      ? filtered.map(t => txRowHtml(t, true)).join('')
+      : '<div class="empty-state">موردی مطابق فیلتر پیدا نشد.</div>';
+  }
+
+  function renderInstallments() {
+    const active = state.installments.filter(i => i.paidMonths < i.totalMonths);
+    const monthlySum = active.reduce((s, i) => s + i.monthlyAmount, 0);
+    const remainingSum = active.reduce((s, i) => s + (i.totalMonths - i.paidMonths) * i.monthlyAmount, 0);
+
+    document.getElementById('inst-monthly-total').textContent = formatMoney(monthlySum);
+    document.getElementById('inst-remaining-total').textContent = formatMoney(remainingSum);
+
+    const el = document.getElementById('inst-list');
+    if (state.installments.length === 0) {
+      el.innerHTML = '<div class="empty-state">هنوز قسطی ثبت نشده است.</div>';
+      return;
+    }
+    el.innerHTML = state.installments.map(i => {
+      const done = i.paidMonths >= i.totalMonths;
+      const pct = Math.round((i.paidMonths / i.totalMonths) * 100);
+      return `
+        <div class="list-item" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div class="item-left">
+              <div class="item-icon">${done ? '✅' : '🗓️'}</div>
+              <div>
+                <div class="item-title">${i.title}</div>
+                <div class="item-meta">هر قسط: ${formatMoney(i.monthlyAmount)} • سررسید روز ${i.dueDay.toLocaleString('fa-IR')} هر ماه</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${!done ? `<button class="btn btn-success btn-sm" onclick="payInstallment(${i.id})">پرداخت قسط این ماه</button>` : '<span class="badge badge-success">تسویه‌شده</span>'}
+              <button class="btn btn-danger btn-sm" onclick="deleteInstallment(${i.id})">حذف</button>
+            </div>
+          </div>
+          <div class="progress-wrap" style="margin-top:10px;">
+            <div class="progress-bar ${done ? 'success' : 'warning'}" style="width:${pct}%"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+            <span>پرداخت‌شده: ${i.paidMonths.toLocaleString('fa-IR')} از ${i.totalMonths.toLocaleString('fa-IR')} قسط (${pct.toLocaleString('fa-IR')}٪)</span>
+            <span>باقیمانده: ${formatMoney((i.totalMonths - i.paidMonths) * i.monthlyAmount)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderFriends() {
+    const owedToMe = state.friends.filter(f => f.balance > 0).reduce((s, f) => s + f.balance, 0);
+    const iOwe = state.friends.filter(f => f.balance < 0).reduce((s, f) => s + Math.abs(f.balance), 0);
+
+    document.getElementById('fr-total-owed-to-me').textContent = formatMoney(owedToMe);
+    document.getElementById('fr-total-i-owe').textContent = formatMoney(iOwe);
+
+    const fEl = document.getElementById('friends-list');
+    if (state.friends.length === 0) {
+      fEl.innerHTML = '<div class="empty-state">هنوز دوستی اضافه نشده است.</div>';
+    } else {
+      fEl.innerHTML = state.friends.map(f => {
+        let statusHtml = '<span class="badge badge-primary">تسویه</span>';
+        if (f.balance > 0) statusHtml = `<span class="text-success" style="font-weight:700;">${formatMoney(f.balance)} به شما بدهکار است</span>`;
+        if (f.balance < 0) statusHtml = `<span class="text-danger" style="font-weight:700;">${formatMoney(Math.abs(f.balance))} به او بدهکارید</span>`;
+        return `
+          <div class="list-item">
+            <div class="item-left">
+              <div class="item-icon">👤</div>
+              <div>
+                <div class="item-title">${f.name}</div>
+                <div class="item-meta">${statusHtml}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${f.balance !== 0 ? `<button class="btn btn-success btn-sm" onclick="settleFriend(${f.id})">تسویه</button>` : ''}
+              <button class="btn btn-danger btn-sm" onclick="deleteFriend(${f.id})">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const sEl = document.getElementById('splits-list');
+    if (state.splits.length === 0) {
+      sEl.innerHTML = '<div class="empty-state">هنوز هزینه مشترکی ثبت نشده است.</div>';
+    } else {
+      sEl.innerHTML = state.splits.map(s => {
+        const payerName = s.payer === 'me' ? 'خودم' : ((state.friends.find(x => String(x.id) === String(s.payer)) || {}).name || 'نامشخص');
+        return `
+          <div class="list-item">
+            <div class="item-left">
+              <div class="item-icon">🤝</div>
+              <div>
+                <div class="item-title">${s.title}</div>
+                <div class="item-meta">پرداخت‌کننده: ${payerName} • ${s.participants.length.toLocaleString('fa-IR')} نفر • سهم هر نفر: ${formatMoney(s.share)}</div>
+              </div>
+            </div>
+            <div class="item-right">
+              <div class="item-amount">${formatMoney(s.totalAmount)}</div>
+              <div class="item-meta">${s.date}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  function renderSettings() {
+    document.getElementById('setting-budget').value = state.budget;
+  }
+
+  function renderAll() {
+    renderDashboard();
+    renderTransactions();
+    renderInstallments();
+    renderFriends();
+    renderSettings();
+  }
+
+  initSelects();
+  let savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('hesabyar-theme') || 'light'; } catch (e) {}
+  applyTheme(savedTheme);
+  renderAll();
+</script>
+</body>
+</html>
+
+خلاصه تغییرات اعمال‌شده:
+
+    در بخش body.dark، پس‌زمینه اصلی (--bg) به #000000 (مشکی خالص)، کارت‌ها (--surface) به #0a0a0a، سطوح ثانویه (--surface-2) به #141414 و خطوط مرزی (--border) به #262626 تغییر داده شدند تا هیچ ته‌رنگ سورمه‌ای یا آبی در تم تاریک باقی نماند.
+
+    در پالت نمودار دایره‌ای نیز رنگ آبی جایگزین شد.
+
+    در آرایه CATEGORIES، عنوان دسته‌بندی با شناسه home از «مسکن» به «خانه» تغییر یافت
+    .   
+    hesabyar_finance_app_v2.html
+
+    سایر بخش‌ها، ذخیره‌سازی محلی (localStorage)، مدیریت اقساط، دوستان و دنگ‌ها بدون تغییر باقی ماندند
+    .   
+    hesabyar_finance_app_v2.html
+
+ببین می‌خوام این اروره برطرف بشه. مینی‌اپم تو ادونس اسکرین داشته باشه و اون تمه رو هم داشته باشه. این مشکلو داشتم توی برنامه دیگه تو بهم کمک کردی. لطفاً کد رو با این مشکل برطرف کن برام بازنویسی و دوباره
+
+در اسکرین‌شات‌ها دو مشکل مشخص دیده می‌شود:
+
+    در منوی کروم گزینه Install خطای This app cannot be installed می‌دهد و در صفحه اصلی گوشی، آیکون «حساب‌یار» به‌صورت شورت‌کات خاکستری با حرف G ذخیره شده است
+    .   
+    -210316_temp.jpg+ ‏1
+
+    در خود صفحه وب، لوگوی «حساب‌یار» هم به دلیل ساختار قبلی یا کش مرورگر درست نمایش داده نمی‌شود
+    .   
+    hesabyar_finance_app_v2.html+ ‏1
+
+علت اصلی این خطا در PWA (مینی‌اپ قابل نصب در GitHub Pages) معمولاً این است که کروم برای نصب واقعی یک اپ (به‌جای شورت‌کات ساده):
+
+    به یک Manifest معتبر با آیکون‌های PNG واقعی (192x192 و 512x512، ترجیحاً به‌صورت فایل manifest.webmanifest در کنار index.html چون data:image/svg یا base64 گاهی در اندروید کروم رد می‌شود) نیاز دارد.
+
+    به یک Service Worker ثبت‌شده (sw.js) نیاز دارد تا معیارهای نصب PWA را پاس کند.
+
+    اگر قبلاً یک شورت‌کات یا مانیفست ناقص کش شده باشد، کروم تا وقتی کش/داده سایت پاک نشود یا آدرس/نسخه مانیفست عوض نشود، همچنان خطای نصب می‌دهد.
+
+در ادامه فایل تک‌فایلی hesabyar را با تم مشکی خالص، دسته‌بندی «خانه» و مکانیزم خودکار ساخت Manifest + Service Worker با آیکون PNG واقعی بازنویسی کرده‌ام؛ اما برای اینکه در GitHub Pages (zavarza26-bit.github.io) بدون هیچ شکی نصب شود، دو فایل کوچک کنار index.html هم لازم است (در پایین توضیح داده‌ام).
+HTML
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حساب‌یار | مدیریت مالی شخصی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --primary-dark: #4338ca;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --nav-height: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-height) + 24px);
+    }
+
+    .app-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 4px 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: transparent;
+      box-shadow: 0 8px 20px rgba(79,70,229,.24);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-logo svg, .brand-logo img { width:100%; height:100%; display:block; object-fit:cover; }
+    .brand h1 { font-size: 1.25rem; font-weight: 800; }
+    .brand p { font-size: 0.78rem; color: var(--text-muted); }
+    .header-actions { display: flex; gap: 8px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+    .theme-toggle { white-space:nowrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-2); }
+    .btn-success { background: var(--success-bg); color: var(--success); }
+    .btn-success:hover { background: #d1fae5; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; border-radius: 9px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 40;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.03);
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 8px;
+    }
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 4px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border-radius: 12px;
+      transition: color 0.15s;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-item .icon { font-size: 1.25rem; }
+
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 640px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226, 232, 240, 0.7);
+      margin-bottom: 16px;
+    }
+    .stat-card { margin-bottom: 0; }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
+    .stat-value { font-size: 1.35rem; font-weight: 800; }
+    .stat-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 4px; }
+    .text-success { color: var(--success); }
+    .text-danger { color: var(--danger); }
+    .text-warning { color: var(--warning); }
+    .text-primary { color: var(--primary); }
+
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .section-title { font-size: 1rem; font-weight: 700; }
+
+    .progress-wrap { width: 100%; height: 10px; background: var(--bg); border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+    .progress-bar { height: 100%; border-radius: 99px; background: var(--primary); transition: width 0.3s ease; }
+    .progress-bar.danger { background: var(--danger); }
+    .progress-bar.warning { background: var(--warning); }
+    .progress-bar.success { background: var(--success); }
+
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); gap: 12px; }
+    .list-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .item-left { display: flex; align-items: center; gap: 12px; }
+    .item-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; background: var(--surface-2); flex-shrink: 0; }
+    .item-title { font-size: 0.92rem; font-weight: 700; }
+    .item-meta { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+    .item-right { text-align: left; flex-shrink: 0; }
+    .item-amount { font-size: 0.95rem; font-weight: 700; }
+
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 0.7rem; font-weight: 600; }
+    .badge-primary { background: var(--primary-light); color: var(--primary); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.88rem; background: var(--surface); color: var(--text); outline: none; }
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+    .filter-bar input { flex: 1; min-width: 160px; }
+    .filter-bar select { width: auto; min-width: 130px; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border-radius: 20px; width: 100%; max-width: 440px; padding: 22px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-title { font-size: 1.05rem; font-weight: 800; }
+    .close-btn { background: var(--surface-2); color: var(--text); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; color: var(--text-muted); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .checkbox-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .checkbox-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 99px; font-size: 0.82rem; cursor: pointer; }
+    .checkbox-pill input { width: auto; }
+
+    .cat-bar-row { margin-bottom: 10px; }
+    .cat-bar-header { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+    .empty-state { text-align: center; padding: 28px 12px; color: var(--text-muted); font-size: 0.88rem; }
+
+    .pie-chart-wrap { border-top:1px solid var(--border); margin-top:18px; padding-top:16px; }
+    .pie-title { margin-bottom:12px; }
+    .pie-chart-content { display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; }
+    .pie-donut { width:156px; height:156px; border-radius:50%; position:relative; flex:0 0 156px; box-shadow:inset 0 0 0 1px rgba(100,116,139,.12); }
+    .pie-donut::after { content:""; position:absolute; inset:31px; border-radius:50%; background:var(--surface); box-shadow:0 2px 12px rgba(0,0,0,.06); }
+    .pie-center { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
+    .pie-center strong { font-size:.9rem; }
+    .pie-center span { color:var(--text-muted); font-size:.68rem; }
+    .pie-legend { min-width:140px; flex:1; }
+    .pie-legend-row { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.76rem; margin:7px 0; }
+    .pie-legend-name { display:flex; align-items:center; gap:7px; min-width:0; }
+    .pie-swatch { width:10px; height:10px; border-radius:3px; flex:0 0 10px; }
+
+    /* تم تاریک کاملاً مشکی (بدون سورمه‌ای و آبی) */
+    body.dark {
+      --bg:#000000;
+      --surface:#0a0a0a;
+      --surface-2:#141414;
+      --primary:#a855f7;
+      --primary-light:#1f1629;
+      --primary-dark:#9333ea;
+      --success:#22c55e;
+      --success-bg:#0d1f14;
+      --danger:#ef4444;
+      --danger-bg:#220e0e;
+      --warning:#f59e0b;
+      --warning-bg:#221807;
+      --text:#f5f5f5;
+      --text-muted:#9ca3af;
+      --border:#262626;
+      --shadow:0 8px 26px rgba(0,0,0,.6);
+    }
+    body.dark .bottom-nav { background:rgba(10,10,10,.96); border-top-color:#262626; }
+    body.dark .card { border-color:var(--border); }
+    body.dark .btn-outline { background:var(--surface-2); }
+    body.dark .btn-success:hover { background:#14301f; }
+    body.dark .btn-danger:hover { background:#351515; }
+    body.dark .modal-backdrop { background:rgba(0,0,0,.82); }
+    body.dark .pie-donut::after { box-shadow:0 2px 12px rgba(0,0,0,.5); }
+    body.dark .modal { border:1px solid var(--border); }
+
+    @media (max-width:480px) {
+      .brand h1 { font-size:1.08rem; }
+      .brand p { font-size:.68rem; }
+      .brand-logo { width:43px; height:43px; }
+      .header-actions { gap:5px; }
+      .header-actions .btn { padding:8px 9px; font-size:.72rem; }
+      .pie-chart-content { gap:12px; }
+      .pie-donut { width:138px; height:138px; flex-basis:138px; }
+      .pie-donut::after { inset:27px; }
+    }
+  </style>
+
+  <meta name="application-name" content="حساب‌یار">
+  <meta name="apple-mobile-web-app-title" content="حساب‌یار">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link id="dynamic-icon-192" rel="icon" type="image/png" sizes="192x192">
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180">
+</head>
+<body>
+
+<div class="app-container">
+  <header>
+    <div class="brand">
+      <div class="brand-logo" aria-label="لوگوی حساب‌یار">
+        <img id="header-logo-img" alt="لوگوی حساب‌یار">
+      </div>
+      <div>
+        <h1>حساب‌یار</h1>
+        <p>همراه هوشمند مدیریت پول و حساب‌وکتاب</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline btn-sm" id="install-btn" style="display:none;" onclick="triggerInstall()">⬇️ نصب اپ</button>
+      <button class="btn btn-outline btn-sm theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="تغییر تم">🌙 تم تاریک</button>
+      <button class="btn btn-primary btn-sm" onclick="openModal('txModal')">+ ثبت هزینه</button>
+    </div>
+  </header>
+
+  <!-- VIEW: DASHBOARD -->
+  <section id="view-dashboard" class="view active">
+    <div class="grid-3">
+      <div class="card stat-card">
+        <div class="stat-label">هزینه این ماه</div>
+        <div class="stat-value text-danger" id="dash-expense">۰ تومان</div>
+        <div class="stat-sub" id="dash-tx-count">۰ تراکنش ثبت‌شده</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">درآمد این ماه</div>
+        <div class="stat-value text-success" id="dash-income">۰ تومان</div>
+        <div class="stat-sub" id="dash-net">تراز: ۰ تومان</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">مانده حساب دوستان</div>
+        <div class="stat-value text-primary" id="dash-friends-net">۰ تومان</div>
+        <div class="stat-sub" id="dash-friends-sub">تسویه‌شده</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">سقف بودجه ماهانه</div>
+        <span class="badge badge-primary" id="dash-budget-pct">۰٪</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--text-muted);">
+        <span id="dash-budget-used">مصرف‌شده: ۰</span>
+        <span id="dash-budget-limit">سقف: ۰</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="dash-budget-bar" style="width: 0%;"></div>
+      </div>
+      <div style="font-size:0.78rem; color:var(--text-muted);" id="dash-budget-rem">باقیمانده بودجه: ۰ تومان</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-header">
+          <div class="section-title">هزینه‌ها بر اساس دسته‌بندی</div>
+        </div>
+        <div id="dash-cat-chart"></div>
+        <div class="pie-chart-wrap">
+          <div class="section-title pie-title">نمای کلی سهم هزینه‌ها</div>
+          <div id="dash-pie-chart" class="pie-chart-content"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="section-header">
+          <div class="section-title">اقساط نزدیک و فعال</div>
+          <button class="btn btn-outline btn-sm" onclick="switchTab('installments')">مدیریت</button>
+        </div>
+        <div id="dash-installments-list"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="section-header">
+        <div class="section-title">آخرین تراکنش‌ها</div>
+        <button class="btn btn-outline btn-sm" onclick="switchTab('transactions')">مشاهده همه</button>
+      </div>
+      <div id="dash-recent-tx"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: TRANSACTIONS -->
+  <section id="view-transactions" class="view">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">همه تراکنش‌ها</div>
+        <button class="btn btn-primary btn-sm" onclick="openModal('txModal')">+ تراکنش جدید</button>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="tx-search" placeholder="جستجو در عنوان یا یادداشت..." oninput="renderTransactions()">
+        <select id="tx-filter-type" onchange="renderTransactions()">
+          <option value="all">همه نوع‌ها</option>
+          <option value="expense">فقط هزینه‌ها</option>
+          <option value="income">فقط درآمدها</option>
+        </select>
+        <select id="tx-filter-cat" onchange="renderTransactions()">
+          <option value="all">همه دسته‌ها</option>
+        </select>
+      </div>
+      <div id="tx-list"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: INSTALLMENTS -->
+  <section id="view-installments" class="view">
+    <div class="grid-2">
+      <div class="card stat-card">
+        <div class="stat-label">جمع مبلغ اقساط ماهانه فعال</div>
+        <div class="stat-value text-warning" id="inst-monthly-total">۰ تومان</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">کل بدهی باقیمانده اقساط</div>
+        <div class="stat-value text-danger" id="inst-remaining-total">۰ تومان</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">لیست اقساط و وام‌ها</div>
+        <button class="btn btn-primary btn-sm" onclick="openModal('instModal')">+ قسط جدید</button>
+      </div>
+      <div id="inst-list"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: FRIENDS & SPLITS -->
+  <section id="view-friends" class="view">
+    <div class="grid-2">
+      <div class="card stat-card">
+        <div class="stat-label">طلب شما از دوستان</div>
+        <div class="stat-value text-success" id="fr-total-owed-to-me">۰ تومان</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-label">بدهی شما به دوستان</div>
+        <div class="stat-value text-danger" id="fr-total-i-owe">۰ تومان</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">دوست‌ها و تسویه حساب</div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="openModal('friendModal')">+ دوست جدید</button>
+          <button class="btn btn-primary btn-sm" onclick="openSplitModal()">+ تقسیم دنگ</button>
+        </div>
+      </div>
+      <div id="friends-list"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">تاریخچه دنگ‌ها و حساب‌های مشترک</div>
+      </div>
+      <div id="splits-list"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: SETTINGS -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">تنظیمات بودجه ماهانه</div>
+      </div>
+      <div class="form-group">
+        <label>سقف بودجه هزینه ماهانه (تومان)</label>
+        <input type="number" id="setting-budget" placeholder="مثلاً 15000000">
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()">ذخیره سقف بودجه</button>
+    </div>
+
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">پشتیبان‌گیری و مدیریت داده‌ها</div>
+      </div>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:14px;">
+        تمام اطلاعات شما به‌صورت محلی روی همین مرورگر (localStorage) ذخیره می‌شود و به هیچ سروری ارسال نمی‌گردد.
+      </p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="exportData()">📥 خروجی پشتیبان (JSON)</button>
+        <label class="btn btn-outline" style="cursor:pointer;">
+          📤 بازیابی از فایل JSON
+          <input type="file" accept=".json" style="display:none;" onchange="importData(event)">
+        </label>
+        <button class="btn btn-danger" onclick="resetDemoData()">بازنشانی به داده‌های نمونه</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <span class="icon">🏠</span>
+      <span>خانه</span>
+    </button>
+    <button class="nav-item" data-tab="transactions" onclick="switchTab('transactions')">
+      <span class="icon">💸</span>
+      <span>هزینه‌ها</span>
+    </button>
+    <button class="nav-item" data-tab="installments" onclick="switchTab('installments')">
+      <span class="icon">🗓️</span>
+      <span>اقساط‌ها</span>
+    </button>
+    <button class="nav-item" data-tab="friends" onclick="switchTab('friends')">
+      <span class="icon">👥</span>
+      <span>دوست‌ها</span>
+    </button>
+    <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+      <span class="icon">⚙️</span>
+      <span>بودجه</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MODALS (بدون تغییر) -->
+<div class="modal-backdrop" id="txModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">ثبت تراکنش جدید</div>
+      <button class="close-btn" onclick="closeModal('txModal')">×</button>
+    </div>
+    <form onsubmit="addTransaction(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>نوع</label>
+          <select id="tx-type">
+            <option value="expense">هزینه</option>
+            <option value="income">درآمد</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>مبلغ (تومان)</label>
+          <input type="number" id="tx-amount" required min="1" placeholder="مثلاً 250000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>عنوان</label>
+        <input type="text" id="tx-title" required placeholder="مثلاً خرید سوپرمارکت">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>دسته‌بندی</label>
+          <select id="tx-cat"></select>
+        </div>
+        <div class="form-group">
+          <label>تاریخ</label>
+          <input type="date" id="tx-date" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>یادداشت (اختیاری)</label>
+        <input type="text" id="tx-note" placeholder="توضیحات بیشتر...">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">ثبت تراکنش</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="instModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">ثبت قسط / وام جدید</div>
+      <button class="close-btn" onclick="closeModal('instModal')">×</button>
+    </div>
+    <form onsubmit="addInstallment(event)">
+      <div class="form-group">
+        <label>عنوان قسط یا وام</label>
+        <input type="text" id="inst-title" required placeholder="مثلاً قسط گوشی موبایل">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>مبلغ هر قسط (تومان)</label>
+          <input type="number" id="inst-amount" required min="1" placeholder="مثلاً 2000000">
+        </div>
+        <div class="form-group">
+          <label>روز سررسید در ماه</label>
+          <input type="number" id="inst-due-day" required min="1" max="31" value="5">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>تعداد کل اقساط</label>
+          <input type="number" id="inst-total-months" required min="1" value="12">
+        </div>
+        <div class="form-group">
+          <label>تعداد پرداخت‌شده تا الان</label>
+          <input type="number" id="inst-paid-months" required min="0" value="0">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">ذخیره قسط</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="friendModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">افزودن دوست جدید</div>
+      <button class="close-btn" onclick="closeModal('friendModal')">×</button>
+    </div>
+    <form onsubmit="addFriend(event)">
+      <div class="form-group">
+        <label>نام دوست</label>
+        <input type="text" id="friend-name" required placeholder="مثلاً علی رضایی">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">افزودن</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="splitModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">ثبت هزینه مشترک (دنگ)</div>
+      <button class="close-btn" onclick="closeModal('splitModal')">×</button>
+    </div>
+    <form onsubmit="addSplit(event)">
+      <div class="form-group">
+        <label>عنوان هزینه مشترک</label>
+        <input type="text" id="split-title" required placeholder="مثلاً شام رستوران">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>مبلغ کل (تومان)</label>
+          <input type="number" id="split-amount" required min="1" placeholder="مثلاً 900000">
+        </div>
+        <div class="form-group">
+          <label>چه کسی پرداخت کرد؟</label>
+          <select id="split-payer"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>افراد حاضر در دنگ (تقسیم مساوی):</label>
+        <div class="checkbox-list" id="split-participants"></div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">محاسبه و ثبت دنگ</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'hesabyar_app_data_v1';
+
+  const CATEGORIES = [
+    { id: 'home', name: 'خانه', icon: '🏠' },
+    { id: 'transport', name: 'حمل‌ونقل', icon: '🚙' },
+    { id: 'food', name: 'غذا و نوشیدنی', icon: '🍽️' },
+    { id: 'health', name: 'سلامت و زیبایی', icon: '💗' },
+    { id: 'shopping', name: 'خرید', icon: '🛍️' },
+    { id: 'bills', name: 'قبوض و اشتراک‌ها', icon: '🧾' },
+    { id: 'travel', name: 'سفر', icon: '✈️' },
+    { id: 'education', name: 'آموزش', icon: '🎓' },
+    { id: 'leisure', name: 'تفریح و سرگرمی', icon: '🎉' },
+    { id: 'savings', name: 'پس‌انداز و سرمایه‌گذاری', icon: '🌱' },
+    { id: 'gifts', name: 'هدیه و خیریه', icon: '🎁' },
+    { id: 'family', name: 'خانواده', icon: '👨‍👩‍👧‍👦' },
+    { id: 'business', name: 'کار و کسب‌وکار', icon: '💼' },
+    { id: 'repairs', name: 'تعمیرات', icon: '🛠️' },
+    { id: 'installment', name: 'اقساط و وام', icon: '🗓️' },
+    { id: 'salary', name: 'حقوق و درآمد', icon: '💰' },
+    { id: 'other', name: 'متفرقه', icon: '📌' }
+  ];
+
+  function createBrandIconDataUrl(size) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, size, size);
+    grad.addColorStop(0, '#a855f7');
+    grad.addColorStop(1, '#4f46e5');
+
+    const r = size * 0.24;
+    ctx.beginPath();
+    ctx.roundRect(0, 0, size, size, r);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = size * 0.062;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    const pad = size * 0.22;
+    ctx.beginPath();
+    ctx.roundRect(pad, size * 0.34, size - pad * 2, size * 0.42, size * 0.07);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(size * 0.72, size * 0.55, size * 0.045, 0, Math.PI * 2);
+    ctx.fillStyle = '#fde68a';
+    ctx.fill();
+
+    return canvas.toDataURL('image/png');
+  }
+
+  function setupIconsAndPWA() {
+    const icon192 = createBrandIconDataUrl(192);
+    const icon180 = createBrandIconDataUrl(180);
+
+    const headerImg = document.getElementById('header-logo-img');
+    if (headerImg) headerImg.src = icon192;
+
+    const fav = document.getElementById('dynamic-icon-192');
+    if (fav) fav.href = icon192;
+
+    const apple = document.getElementById('dynamic-apple-icon');
+    if (apple) apple.href = icon180;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  }
+
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = document.getElementById('install-btn');
+    if (btn) btn.style.display = 'inline-flex';
+  });
+
+  async function triggerInstall() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    const btn = document.getElementById('install-btn');
+    if (btn) btn.style.display = 'none';
+  }
+
+  function getDefaultData() {
+    const today = new Date().toISOString().slice(0, 10);
+    return {
+      budget: 20000000,
+      transactions: [
+        { id: 1, type: 'income', title: 'حقوق ماهانه', amount: 25000000, cat: 'salary', date: today, note: '' },
+        { id: 2, type: 'expense', title: 'خرید سوپرمارکت', amount: 850000, cat: 'food', date: today, note: 'میوه و لبنیات' },
+        { id: 3, type: 'expense', title: 'تاکسی اینترنتی', amount: 180000, cat: 'transport', date: today, note: '' },
+        { id: 4, type: 'expense', title: 'اینترنت و موبایل', amount: 320000, cat: 'bills', date: today, note: '' }
+      ],
+      installments: [
+        { id: 1, title: 'قسط گوشی موبایل', monthlyAmount: 2500000, totalMonths: 12, paidMonths: 4, dueDay: 5 },
+        { id: 2, title: 'وام بانک', monthlyAmount: 3200000, totalMonths: 24, paidMonths: 10, dueDay: 15 }
+      ],
+      friends: [
+        { id: 1, name: 'سارا', balance: 350000 },
+        { id: 2, name: 'محمد', balance: -150000 }
+      ],
+      splits: [
+        { id: 1, title: 'کافه با دوستان', totalAmount: 700000, payer: 'me', participants: ['me', '1'], share: 350000, date: today }
+      ]
+    };
+  }
+
+  let state = loadData();
+
+  function applyTheme(theme) {
+    document.body.classList.toggle('dark', theme === 'dark');
+    const btn = document.getElementById('theme-toggle');
+    if (btn) btn.innerHTML = theme === 'dark' ? '☀️ تم روشن' : '🌙 تم تاریک';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#000000' : '#f4f6f9');
+    try { localStorage.setItem('hesabyar-theme', theme); } catch (e) {}
+  }
+
+  function toggleTheme() {
+    applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+  }
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return getDefaultData();
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function formatMoney(num) {
+    const abs = Math.abs(Math.round(num || 0)).toLocaleString('fa-IR');
+    return (num < 0 ? '-' : '') + abs + ' تومان';
+  }
+
+  function getCat(id) {
+    return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + tab).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
+    renderAll();
+  }
+
+  function openModal(id) {
+    if (id === 'txModal') document.getElementById('tx-date').value = new Date().toISOString().slice(0, 10);
+    document.getElementById(id).classList.add('open');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function initSelects() {
+    const txCat = document.getElementById('tx-cat');
+    const filterCat = document.getElementById('tx-filter-cat');
+    txCat.innerHTML = '';
+    filterCat.innerHTML = '<option value="all">همه دسته‌ها</option>';
+    CATEGORIES.forEach(c => {
+      txCat.innerHTML += `<option value="${c.id}">${c.icon} ${c.name}</option>`;
+      filterCat.innerHTML += `<option value="${c.id}">${c.icon} ${c.name}</option>`;
+    });
+  }
+
+  function addTransaction(e) {
+    e.preventDefault();
+    state.transactions.unshift({
+      id: Date.now(),
+      type: document.getElementById('tx-type').value,
+      title: document.getElementById('tx-title').value.trim(),
+      amount: Number(document.getElementById('tx-amount').value),
+      cat: document.getElementById('tx-cat').value,
+      date: document.getElementById('tx-date').value,
+      note: document.getElementById('tx-note').value.trim()
+    });
+    saveData();
+    e.target.reset();
+    closeModal('txModal');
+    renderAll();
+  }
+
+  function deleteTransaction(id) {
+    state.transactions = state.transactions.filter(t => t.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function addInstallment(e) {
+    e.preventDefault();
+    state.installments.push({
+      id: Date.now(),
+      title: document.getElementById('inst-title').value.trim(),
+      monthlyAmount: Number(document.getElementById('inst-amount').value),
+      totalMonths: Number(document.getElementById('inst-total-months').value),
+      paidMonths: Number(document.getElementById('inst-paid-months').value),
+      dueDay: Number(document.getElementById('inst-due-day').value)
+    });
+    saveData();
+    e.target.reset();
+    closeModal('instModal');
+    renderAll();
+  }
+
+  function payInstallment(id) {
+    const inst = state.installments.find(i => i.id === id);
+    if (!inst || inst.paidMonths >= inst.totalMonths) return;
+    inst.paidMonths += 1;
+    state.transactions.unshift({
+      id: Date.now(),
+      type: 'expense',
+      title: `پرداخت قسط: ${inst.title} (${inst.paidMonths}/${inst.totalMonths})`,
+      amount: inst.monthlyAmount,
+      cat: 'installment',
+      date: new Date().toISOString().slice(0, 10),
+      note: 'ثبت خودکار از بخش اقساط'
+    });
+    saveData();
+    renderAll();
+  }
+
+  function deleteInstallment(id) {
+    state.installments = state.installments.filter(i => i.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function addFriend(e) {
+    e.preventDefault();
+    const name = document.getElementById('friend-name').value.trim();
+    if (!name) return;
+    state.friends.push({ id: Date.now(), name, balance: 0 });
+    saveData();
+    e.target.reset();
+    closeModal('friendModal');
+    renderAll();
+  }
+
+  function settleFriend(id) {
+    const f = state.friends.find(x => x.id === id);
+    if (!f) return;
+    f.balance = 0;
+    saveData();
+    renderAll();
+  }
+
+  function deleteFriend(id) {
+    state.friends = state.friends.filter(x => x.id !== id);
+    saveData();
+    renderAll();
+  }
+
+  function openSplitModal() {
+    const payerSel = document.getElementById('split-payer');
+    const partsDiv = document.getElementById('split-participants');
+    payerSel.innerHTML = '<option value="me">خودم</option>';
+    partsDiv.innerHTML = `<label class="checkbox-pill"><input type="checkbox" value="me" checked> خودم</label>`;
+    state.friends.forEach(f => {
+      payerSel.innerHTML += `<option value="${f.id}">${f.name}</option>`;
+      partsDiv.innerHTML += `<label class="checkbox-pill"><input type="checkbox" value="${f.id}" checked> ${f.name}</label>`;
+    });
+    openModal('splitModal');
+  }
+
+  function addSplit(e) {
+    e.preventDefault();
+    const title = document.getElementById('split-title').value.trim();
+    const totalAmount = Number(document.getElementById('split-amount').value);
+    const payer = document.getElementById('split-payer').value;
+    const checked = Array.from(document.querySelectorAll('#split-participants input:checked')).map(c => c.value);
+    if (checked.length === 0) return;
+
+    const share = totalAmount / checked.length;
+    checked.forEach(pid => {
+      if (pid === payer) return;
+      if (payer === 'me') {
+        const f = state.friends.find(x => String(x.id) === pid);
+        if (f) f.balance += share;
+      } else if (pid === 'me') {
+        const f = state.friends.find(x => String(x.id) === payer);
+        if (f) f.balance -= share;
+      }
+    });
+
+    state.splits.unshift({
+      id: Date.now(),
+      title,
+      totalAmount,
+      payer,
+      participants: checked,
+      share,
+      date: new Date().toISOString().slice(0, 10)
+    });
+    saveData();
+    e.target.reset();
+    closeModal('splitModal');
+    renderAll();
+  }
+
+  function saveSettings() {
+    const val = Number(document.getElementById('setting-budget').value);
+    if (val > 0) {
+      state.budget = val;
+      saveData();
+      renderAll();
+      alert('سقف بودجه با موفقیت ذخیره شد.');
+    }
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'hesabyar-backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const parsed = JSON.parse(evt.target.result);
+        if (parsed && Array.isArray(parsed.transactions)) {
+          state = parsed;
+          saveData();
+          renderAll();
+          alert('داده‌ها با موفقیت بازیابی شدند.');
+        }
+      } catch (err) {
+        alert('فایل JSON معتبر نیست.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function resetDemoData() {
+    if (confirm('آیا از بازنشانی تمام داده‌ها به حالت نمونه مطمئن هستید؟')) {
+      state = getDefaultData();
+      saveData();
+      renderAll();
+    }
+  }
+
+  function renderDashboard() {
+    const totalExpense = state.transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+    const totalIncome = state.transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+    const netFriends = state.friends.reduce((s, f) => s + f.balance, 0);
+
+    document.getElementById('dash-expense').textContent = formatMoney(totalExpense);
+    document.getElementById('dash-tx-count').textContent = `${state.transactions.length.toLocaleString('fa-IR')} تراکنش ثبت‌شده`;
+    document.getElementById('dash-income').textContent = formatMoney(totalIncome);
+    document.getElementById('dash-net').textContent = `تراز: ${formatMoney(totalIncome - totalExpense)}`;
+
+    const frNetEl = document.getElementById('dash-friends-net');
+    frNetEl.textContent = formatMoney(netFriends);
+    frNetEl.className = 'stat-value ' + (netFriends > 0 ? 'text-success' : netFriends < 0 ? 'text-danger' : 'text-primary');
+    document.getElementById('dash-friends-sub').textContent = netFriends > 0 ? 'طلب شما بیشتر است' : netFriends < 0 ? 'بدهی شما بیشتر است' : 'همه تسویه هستند';
+
+    const pct = state.budget > 0 ? Math.min(100, Math.round((totalExpense / state.budget) * 100)) : 0;
+    document.getElementById('dash-budget-pct').textContent = pct.toLocaleString('fa-IR') + '٪';
+    document.getElementById('dash-budget-used').textContent = `مصرف‌شده: ${formatMoney(totalExpense)}`;
+    document.getElementById('dash-budget-limit').textContent = `سقف: ${formatMoney(state.budget)}`;
+    const bar = document.getElementById('dash-budget-bar');
+    bar.style.width = pct + '%';
+    bar.className = 'progress-bar ' + (pct >= 90 ? 'danger' : pct >= 70 ? 'warning' : 'success');
+    const rem = state.budget - totalExpense;
+    document.getElementById('dash-budget-rem').textContent = rem >= 0
+      ? `باقیمانده بودجه: ${formatMoney(rem)}`
+      : `از سقف بودجه ${formatMoney(Math.abs(rem))} عبور کرده‌اید!`;
+
+    const catTotals = {};
+    state.transactions.filter(t => t.type === 'expense').forEach(t => {
+      catTotals[t.cat] = (catTotals[t.cat] || 0) + t.amount;
+    });
+    const catDiv = document.getElementById('dash-cat-chart');
+    const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+    if (entries.length === 0) {
+      catDiv.innerHTML = '<div class="empty-state">هنوز هزینه‌ای ثبت نشده است.</div>';
+    } else {
+      catDiv.innerHTML = entries.slice(0, 5).map(([cid, amt]) => {
+        const c = getCat(cid);
+        const cpct = totalExpense > 0 ? Math.round((amt / totalExpense) * 100) : 0;
+        return `
+          <div class="cat-bar-row">
+            <div class="cat-bar-header">
+              <span>${c.icon} ${c.name}</span>
+              <span>${formatMoney(amt)} (${cpct.toLocaleString('fa-IR')}٪)</span>
+            </div>
+            <div class="progress-wrap" style="margin:0; height:8px;">
+              <div class="progress-bar" style="width:${cpct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const pieDiv = document.getElementById('dash-pie-chart');
+    if (!entries.length || totalExpense <= 0) {
+      pieDiv.innerHTML = '<div class="empty-state">برای نمایش نمودار، ابتدا هزینه‌ای ثبت کنید.</div>';
+    } else {
+      const palette = ['#a855f7','#22c55e','#f59e0b','#ef4444','#eab308','#ec4899','#84cc16','#f97316'];
+      let angle = 0;
+      const slices = entries.map(([cid, amt], idx) => {
+        const sweep = (amt / totalExpense) * 360;
+        const start = angle; angle += sweep;
+        return { cid, amt, pct: Math.round((amt / totalExpense) * 100), color: palette[idx % palette.length], start, end: angle };
+      });
+      const gradient = slices.map(x => `${x.color} ${x.start}deg ${x.end}deg`).join(', ');
+      pieDiv.innerHTML = `
+        <div class="pie-donut" style="background:conic-gradient(${gradient})">
+          <div class="pie-center"><strong>${formatMoney(totalExpense).replace(' تومان','')}</strong><span>کل هزینه‌ها</span></div>
+        </div>
+        <div class="pie-legend">
+          ${slices.map(x => {
+            const c = getCat(x.cid);
+            return `<div class="pie-legend-row"><span class="pie-legend-name"><i class="pie-swatch" style="background:${x.color}"></i><span>${c.icon} ${c.name}</span></span><strong>${x.pct.toLocaleString('fa-IR')}٪</strong></div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    const instDiv = document.getElementById('dash-installments-list');
+    const activeInst = state.installments.filter(i => i.paidMonths < i.totalMonths);
+    if (activeInst.length === 0) {
+      instDiv.innerHTML = '<div class="empty-state">قسط فعالی ندارید.</div>';
+    } else {
+      instDiv.innerHTML = activeInst.slice(0, 3).map(i => `
+        <div class="list-item">
+          <div class="item-left">
+            <div class="item-icon">🗓️</div>
+            <div>
+              <div class="item-title">${i.title}</div>
+              <div class="item-meta">سررسید روز ${i.dueDay.toLocaleString('fa-IR')} • ${i.paidMonths.toLocaleString('fa-IR')} از ${i.totalMonths.toLocaleString('fa-IR')}</div>
+            </div>
+          </div>
+          <div class="item-right">
+            <div class="item-amount text-warning">${formatMoney(i.monthlyAmount)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const recDiv = document.getElementById('dash-recent-tx');
+    if (state.transactions.length === 0) {
+      recDiv.innerHTML = '<div class="empty-state">تراکنشی ثبت نشده است.</div>';
+    } else {
+      recDiv.innerHTML = state.transactions.slice(0, 4).map(t => txRowHtml(t, false)).join('');
+    }
+  }
+
+  function txRowHtml(t, showDelete) {
+    const c = getCat(t.cat);
+    const isExp = t.type === 'expense';
+    return `
+      <div class="list-item">
+        <div class="item-left">
+          <div class="item-icon">${c.icon}</div>
+          <div>
+            <div class="item-title">${t.title}</div>
+            <div class="item-meta">${c.name} • ${t.date}${t.note ? ' • ' + t.note : ''}</div>
+          </div>
+        </div>
+        <div class="item-right" style="display:flex; align-items:center; gap:10px;">
+          <div class="item-amount ${isExp ? 'text-danger' : 'text-success'}">${isExp ? '-' : '+'}${formatMoney(t.amount)}</div>
+          ${showDelete ? `<button class="btn btn-danger btn-sm" onclick="deleteTransaction(${t.id})">حذف</button>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTransactions() {
+    const q = (document.getElementById('tx-search').value || '').toLowerCase();
+    const fType = document.getElementById('tx-filter-type').value;
+    const fCat = document.getElementById('tx-filter-cat').value;
+    const filtered = state.transactions.filter(t => {
+      if (fType !== 'all' && t.type !== fType) return false;
+      if (fCat !== 'all' && t.cat !== fCat) return false;
+      if (q && !(t.title.toLowerCase().includes(q) || (t.note || '').toLowerCase().includes(q))) return false;
+      return true;
+    });
+    const el = document.getElementById('tx-list');
+    el.innerHTML = filtered.length ? filtered.map(t => txRowHtml(t, true)).join('') : '<div class="empty-state">موردی مطابق فیلتر پیدا نشد.</div>';
+  }
+
+  function renderInstallments() {
+    const active = state.installments.filter(i => i.paidMonths < i.totalMonths);
+    const monthlySum = active.reduce((s, i) => s + i.monthlyAmount, 0);
+    const remainingSum = active.reduce((s, i) => s + (i.totalMonths - i.paidMonths) * i.monthlyAmount, 0);
+    document.getElementById('inst-monthly-total').textContent = formatMoney(monthlySum);
+    document.getElementById('inst-remaining-total').textContent = formatMoney(remainingSum);
+    const el = document.getElementById('inst-list');
+    if (state.installments.length === 0) {
+      el.innerHTML = '<div class="empty-state">هنوز قسطی ثبت نشده است.</div>';
+      return;
+    }
+    el.innerHTML = state.installments.map(i => {
+      const done = i.paidMonths >= i.totalMonths;
+      const pct = Math.round((i.paidMonths / i.totalMonths) * 100);
+      return `
+        <div class="list-item" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div class="item-left">
+              <div class="item-icon">${done ? '✅' : '🗓️'}</div>
+              <div>
+                <div class="item-title">${i.title}</div>
+                <div class="item-meta">هر قسط: ${formatMoney(i.monthlyAmount)} • سررسید روز ${i.dueDay.toLocaleString('fa-IR')} هر ماه</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${!done ? `<button class="btn btn-success btn-sm" onclick="payInstallment(${i.id})">پرداخت قسط این ماه</button>` : '<span class="badge badge-success">تسویه‌شده</span>'}
+              <button class="btn btn-danger btn-sm" onclick="deleteInstallment(${i.id})">حذف</button>
+            </div>
+          </div>
+          <div class="progress-wrap" style="margin-top:10px;">
+            <div class="progress-bar ${done ? 'success' : 'warning'}" style="width:${pct}%"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted);">
+            <span>پرداخت‌شده: ${i.paidMonths.toLocaleString('fa-IR')} از ${i.totalMonths.toLocaleString('fa-IR')} قسط (${pct.toLocaleString('fa-IR')}٪)</span>
+            <span>باقیمانده: ${formatMoney((i.totalMonths - i.paidMonths) * i.monthlyAmount)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderFriends() {
+    const owedToMe = state.friends.filter(f => f.balance > 0).reduce((s, f) => s + f.balance, 0);
+    const iOwe = state.friends.filter(f => f.balance < 0).reduce((s, f) => s + Math.abs(f.balance), 0);
+    document.getElementById('fr-total-owed-to-me').textContent = formatMoney(owedToMe);
+    document.getElementById('fr-total-i-owe').textContent = formatMoney(iOwe);
+
+    const fEl = document.getElementById('friends-list');
+    fEl.innerHTML = state.friends.length === 0
+      ? '<div class="empty-state">هنوز دوستی اضافه نشده است.</div>'
+      : state.friends.map(f => {
+          let statusHtml = '<span class="badge badge-primary">تسویه</span>';
+          if (f.balance > 0) statusHtml = `<span class="text-success" style="font-weight:700;">${formatMoney(f.balance)} به شما بدهکار است</span>`;
+          if (f.balance < 0) statusHtml = `<span class="text-danger" style="font-weight:700;">${formatMoney(Math.abs(f.balance))} به او بدهکارید</span>`;
+          return `
+            <div class="list-item">
+              <div class="item-left">
+                <div class="item-icon">👤</div>
+                <div>
+                  <div class="item-title">${f.name}</div>
+                  <div class="item-meta">${statusHtml}</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                ${f.balance !== 0 ? `<button class="btn btn-success btn-sm" onclick="settleFriend(${f.id})">تسویه</button>` : ''}
+                <button class="btn btn-danger btn-sm" onclick="deleteFriend(${f.id})">حذف</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+    const sEl = document.getElementById('splits-list');
+    sEl.innerHTML = state.splits.length === 0
+      ? '<div class="empty-state">هنوز هزینه مشترکی ثبت نشده است.</div>'
+      : state.splits.map(s => {
+          const payerName = s.payer === 'me' ? 'خودم' : ((state.friends.find(x => String(x.id) === String(s.payer)) || {}).name || 'نامشخص');
+          return `
+            <div class="list-item">
+              <div class="item-left">
+                <div class="item-icon">🤝</div>
+                <div>
+                  <div class="item-title">${s.title}</div>
+                  <div class="item-meta">پرداخت‌کننده: ${payerName} • ${s.participants.length.toLocaleString('fa-IR')} نفر • سهم هر نفر: ${formatMoney(s.share)}</div>
+                </div>
+              </div>
+              <div class="item-right">
+                <div class="item-amount">${formatMoney(s.totalAmount)}</div>
+                <div class="item-meta">${s.date}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+  }
+
+  function renderSettings() {
+    document.getElementById('setting-budget').value = state.budget;
+  }
+
+  function renderAll() {
+    renderDashboard();
+    renderTransactions();
+    renderInstallments();
+    renderFriends();
+    renderSettings();
+  }
+
+  initSelects();
+  setupIconsAndPWA();
+  let savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem('hesabyar-theme') || 'dark'; } catch (e) {}
+  applyTheme(savedTheme);
+  renderAll();
+</script>
+</body>
+</html>
+
+۲ فایل کوچک کنار index.html در ریپازیتوری GitHub Pages
+
+در GitHub Pages، برای اینکه کروم اندروید خطای This app cannot be installed ندهد و در صفحه اصلی آیکون واقعی (نه G خاکستری) بسازد، این دو فایل را در همان پوشه کنار index.html قرار بده:
+
+    manifest.webmanifest
+
+JSON
+Tree
+کد
+
+{
+  "name": "حساب‌یار",
+  "short_name": "حساب‌یار",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
+    sw.js
+
+JavaScript
+
+const CACHE_NAME = 'hesabyar-v2';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
+});
+
+نحوه راستی‌آزمایی روی گوشی
+
+    فایل‌های icon-192.png و icon-512.png را هم در کنار index.html آپلود کن (در صورت نیاز می‌توانی با Canvas یا ابزار ساده یک بار خروجی بگیری).
+
+    در کروم گوشی، برای سایت zavarza26-bit.github.io وارد Site settings → Delete data شو تا شورت‌کات/کش قدیمی پاک شود.
+
+    صفحه را یک بار رفرش کن؛ اگر Service Worker فعال باشد، گزینه Install بدون خطا در دسترس است و بعد از نصب، آیکون «حساب‌یار» به‌جای G خاکستری روی صفحه اصلی می‌نشیند.
+
+همین فرمت
+
+Your HTML file is ready
+نماد HTML
+index
+ HTML 
+
+فایل index.html با همان ساختار و تغییرات (تم کاملاً مشکی، تغییر دسته‌بندی «مسکن» به «خانه»، آیکون Canvas و تنظیمات PWA) تولید شد تا مستقیم در ریپازیتوری GitHub Pages آپلود کنید.
+
+درستع
+
+عالیه! توی تصویر فقط یک فایل با نام gemini-code-1798102448826.json (حجم ۱ کیلوبایت) دیده میشه
+ — یعنی هنوز فایل‌های اصلی مینی‌اپ برای GitHub Pages اونجا نیستن:   
+image_6424fe.png
+
+    اگر این فایل خروجیِ کدِ قبلیه، برای انتشار در GitHub Pages باید فایل index.html رو در ریشهٔ مخزن قرار بدی (نه فایل JSON با اسم gemini-code).
+
+    برای اینکه خطای نصب کروم برطرف بشه و روی گوشی آیکون درست بیاد، کنار index.html فایل‌های manifest.webmanifest، sw.js و آیکون‌های icon-192.png و icon-512.png هم باید باشن.
+
+می‌خوای همین فایل‌ها رو برات آماده کنم یا روی همین index.html ادامه بدیم؟
+
+فیل رو برام بفرست
+https://lh3.googleusercontent.com/gg/AATV_T46gIPNuhDvVxMl_c15XQz3hPJcuJukbvmd0boRhdtUqC6GRnd2b8fBjBOJ5Q0IhwtgIZKPdhRkbGpGypxEZvT-u0SjK1shuRY_uPtVw4EYhOkYZPrna_p6Es1JbLESAzHam2R59nl1zHB_ygyrYnSgmYUJg9KKrnYaaHeldkakIFh-fTXuiv7slcIAgIiAhKIPi4LXT8wJgXnU46MYcQYZVm3vcCM8GqClHUWgEd4-geUAg5LKb5ptu80EViCO1QUktNBwlJLxtlOgGmpeJEJK0U3Tr_6iNtEsF5-cLUlsGGRqznno9clx_R1VKwoelvxfJj12XcV8g9GZlnyr7xsv=s1600
+https://lh3.googleusercontent.com/gg/AATV_T6g5Okrbn3IzIU_tROfofjt01fimbF8O7_UPCyiSGx_XIHP8TW6xjXcqvhcDR-bDRV4yCSCBmKqGY7k-QcUnXrrVAa-RGhsV26J9KDnA5Sjs99WFMlZFk-nc9YAhSzG5IXyAGy_D3TObl5gAdhiopX1-tEeqk34mbB12ghhRYhB8YbEolDgIkpo1nMirjZ2bsVjXsHJ-CgjuqErd7WrG8_Q9rFVnjEquuXiKAMgQVIyP7YMmxA9EDpfb5fpEliS6kCeA-inRG3BQvDuN3ar9WrSbUxrBeKGgXtkYw9AbSDC_m7_gS4dgzp4VyKPm3JoCr586v3aI8ANmE8H3HsNYivy=s1600
+
+Your files are ready
+نماد JS
+sw
+
+const CACHE_NAME = 'hesabyar-v2';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
+});
+
+فایل‌های مورد نیاز برای رفع خطای نصب در GitHub Pages آماده شدند:
+
+    sw.js (ضمیمه‌شده در بالا): سرویس‌ورکر برای کش کردن فایل‌ها و فعال‌سازی قابلیت نصب PWA.
+
+    icon-192.png و icon-512.png (تصاویر آیکون که در بالا تولید شدند — می‌توانید آن‌ها را مستقیماً ذخیره کنید و با همین نام‌ها آپلود کنید).
+
+    manifest.webmanifest: چون فرمت .webmanifest به‌صورت فایل خروجی مستقیم پشتیبانی نمی‌شود، محتوای آن را با نام دقیق manifest.webmanifest در کنار index.html ذخیره کنید:
+
+JSON
+Tree
+کد
+{
+name: "حساب‌یار"
+short_name: "حساب‌یار"
+lang: "fa"
+dir: "rtl"
+start_url: "./"
+scope: "./"
+display: "standalone"
+background_color: "#000000"
+theme_color: "#000000"
+icons: [
+0: {
+src: "./icon-192.png"
+sizes: "192x192"
+type: "image/png"
+purpose: "any maskable"
+1: {
+src: "./icon-512.png"
+sizes: "512x512"
+type: "image/png"
+purpose: "any maskable"
+کارهایی که باید در ریپازیتوری انجام دهید:
+
+    فایل‌های index.html (نسخه قبلی که تولید شد)، sw.js، manifest.webmanifest، icon-192.png و icon-512.png را همگی در ریشهٔ ریپازیتوری GitHub Pages کنار هم آپلود کنید.
+
+    پس از آپلود، در کروم گوشی وارد تنظیمات سایت (Site settings → Delete data) شوید و صفحه را رفرش کنید تا گزینه Install بدون خطا نمایش داده شود.
+
+کدام 2 گیلو بایتی و گدام 5 کیلئ باتی
+
+بر اساس تصویر:
+
+    Code_Generated_Image(3).png با حجم ۲ کیلوبایت (2 KB)، معمولاً همان آیکون کوچک‌تر یعنی icon-192.png است (باید اسمش را به icon-192.png تغییر دهید)
+    .
+
+    Code_Generated_Image(2).png با حجم ۵ کیلوبایت (5 KB)، معمولاً همان آیکون بزرگ‌تر یعنی icon-512.png است (باید اسمش را به icon-512.png تغییر دهید)
+    .
+
+image_641692.png
+
+برای اطمینان کامل، می‌توانید روی هر کدام راست‌کلیک کرده و در بخش Properties → Details ابعاد (Dimensions) را بررسی کنید:
+
+    فایل با ابعاد 192 x 192 → تغییر نام به icon-192.png
+
+    فایل با ابعاد 512 x 512 → تغییر نام به icon-512.png
+
+اسم این فایل
+
+اسم دقیق این فایل gemini-code-1798103130336.json است (حجم: ۱ کیلوبایت، نوع: JSON Source File)
+.   
+image_63c002.png
+
+برای استفاده در ریپازیتوری حساب‌یار (در کنار index.html):
+
+    اگر این فایل خروجیِ کد سرویس‌ورکر است، باید اسم و پسوندش را به sw.js تغییر بدهید (نه .json)
+    .   
+    sw.js+ ‏1
+
+    اگر داخلش محتوای مانیفست است، باید به manifest.webmanifest تغییر نام داده شود.
+
+الان درست شد
+
+بله، از نظر ساختار فایل‌ها در مخزن گیت‌هاب کاملاً درست چیده شده‌اند
+:   
+image_63bc1e.png
+
+    icon-192.png
+
+    icon-512.png
+
+    index.html
+
+    manifest.webmanifest
+
+    sw.js
+       
+    image_63bc1e.png
+
+برای اینکه روی گوشی هم بدون خطا نصب شود و آیکون واقعی حساب‌یار بیاید، این چند مورد را یک بار چک کن:
+
+    صبر برای انتشار GitHub Pages: چون manifest.webmanifest همین الان (now) اضافه شده، ۱ تا ۲ دقیقه صبر کن تا بیلد/انتشار صفحه کامل شود
+    .   
+    image_63bc1e.png
+
+    پاک کردن داده‌های قدیمی سایت در کروم گوشی: وارد سایت شو ← تنظیمات سایت (Site settings) ← Delete data / Clear & reset تا مانیفست و شورت‌کات قبلی پاک شوند.
+
+    بررسی سریع در DevTools (در صورت نیاز): اگر باز هم Install خطا داد، در تب Application بررسی کن که Manifest بدون ارور لود شود و Service workers روی sw.js فعال باشد.
+
+    چک کردن داخل برنامه: تم مشکی خالص و تغییر دسته‌بندی «مسکن» به «خانه» هم با همین فایل‌ها اعمال شده‌اند
+    .   
+    index.html+ ‏1
+
+بعد از نصب روی صفحه اصلی گوشی، آیا آیکون درست نمایش داده شد؟
+
+عالی شد. فقط بی‌زحمت یه کاری کن. تو دسته‌بندی، از اون نوشیدنی حذف کن و به جاش یه دونه بذار تنقلات و یه دونه بذار فست‌فود. این دو تا رو بذار.
+
+Your HTML file is ready
+نماد HTML
+index
+ HTML 
+
+تغییرات درخواستی روی index.html اعمال شد:
+
+    عنوان دسته‌بندی food از «غذا و نوشیدنی» به «غذا» تغییر کرد (بخش «نوشیدنی» حذف شد)
+    .   
+    hesabyar_finance_app_v2.html+ ‏1
+
+    دو دسته‌بندی جدید تنقلات (snacks) و فست‌فود (fastfood) به لیست دسته‌بندی‌ها اضافه شدند.
+
+فایل جدید را جایگزین index.html قبلی در ریپازیتوری GitHub Pages کنید؛ بقیه فایل‌ها (manifest.webmanifest، sw.js، icon-192.png و icon-512.png) نیازی به تغییر ندارند
+.   
+image_63bc1e.png
+
+پیش نمایش رو بفرست
+https://lh3.googleusercontent.com/gg/AATV_T4PgpcAxBOiYQXnsMWvq1pGZOyt_M-wqC32Jr5Gs-AV-Rr6c6WNwy7uvWXR4awUCNFWZSQNwEIyrWJqbc6frz0nyTqEx-LSl4oy9LpOkgpX80JLxpfF--W4f6SH3KyrD-r0Mw8GrWG4POvjwxq0J5gzUP3EkvnBINcOBBYs9X_QBdXbNtploJJ3gDjOhhqePa7xfHs-DXRlNjfEMfgHhLtBmcD0I0y50Kh16whP-4H0IPVc5-dK-6an75M4t50TQkzGvJM_JWPxGMlty_aAlbWQKbEYK-vKIE-zKCgJIR6D2YLJdOLAUF6tb2uE-88EX2we7pDBcO-if-XZElJ2-K8=s1600
+
+تصویر پیش‌نمایش رابط تاریک حساب‌یار همراه با تغییرات دسته‌بندی‌ها در بالا قرار گرفت (نکته: ایموجی‌ها در رندرینگ فونت سرور به صورت مربع نمایش داده شده‌اند، اما در خودِ index_2.html ایموجی‌های اصلی حفظ شده‌اند).
+وضعیت دسته‌بندی‌های اعمال‌شده در index_2.html
+
+    خانه (home)
+
+    حمل‌ونقل (transport)
+
+    غذا (food) — عبارت «و نوشیدنی» حذف شد
+
+    تنقلات (snacks) — اضافه شد
+
+    فست‌فود (fastfood) — اضافه شد
+
+    سایر دسته‌ها (health، shopping، bills، travel، education، leisure، savings، gifts، family، business، repairs، installment، salary، other) بدون تغییر باقی ماندند
+
+برای دیدن رندر زنده و تعاملیِ دقیق، کافی است index_2.html را با نام index.html در مخزن GitHub Pages جایگزین کنید و پس از انتشار، صفحه را باز کنید.
+به حد استفاده رسیدید. ‫‎۱۵:۳۰ بازنشانی می‌شودبه حد استفاده رسیدید · ‫‎۱۵:۳۰ بازنشانی می‌شود
+دیدن مصرف
+
+
+‫Gemini هوشواره است و ممکن است اشتباه کند، ازجمله درباره افراد. حریم خصوصی شما و Geminiدر پنجره جدیدی باز می‌شود
+در کد پردازش و تحلیل شد
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -1238,3 +4267,6 @@
 </script>
 </body>
 </html>
+
+index.html
+درحال نمایش index.html.
