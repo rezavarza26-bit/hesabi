@@ -363,7 +363,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(3px);
       display: none;
       align-items: center;
@@ -380,7 +380,7 @@
       width: 100%;
       max-width: 440px;
       padding: 22px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
       max-height: 90vh;
       overflow-y: auto;
     }
@@ -396,6 +396,7 @@
     }
     .close-btn {
       background: var(--surface-2);
+      color: var(--text);
       border: none;
       width: 32px;
       height: 32px;
@@ -472,20 +473,35 @@
     .pie-legend-row { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.76rem; margin:7px 0; }
     .pie-legend-name { display:flex; align-items:center; gap:7px; min-width:0; }
     .pie-swatch { width:10px; height:10px; border-radius:3px; flex:0 0 10px; }
+
+    /* تم تاریک کاملاً مشکی (بدون سورمه‌ای و آبی) */
     body.dark {
-      --bg:#0b1120; --surface:#111c30; --surface-2:#1a2940;
-      --primary:#9b8cff; --primary-light:#29264a; --primary-dark:#8170f2;
-      --success:#34d399; --success-bg:#12352f; --danger:#fb7185; --danger-bg:#3a202b;
-      --warning:#fbbf24; --warning-bg:#3b3020; --text:#e5edf8; --text-muted:#9aabc2;
-      --border:#263750; --shadow:0 8px 26px rgba(0,0,0,.22);
+      --bg:#000000;
+      --surface:#0a0a0a;
+      --surface-2:#141414;
+      --primary:#a855f7;
+      --primary-light:#1f1629;
+      --primary-dark:#9333ea;
+      --success:#22c55e;
+      --success-bg:#0d1f14;
+      --danger:#ef4444;
+      --danger-bg:#220e0e;
+      --warning:#f59e0b;
+      --warning-bg:#221807;
+      --text:#f5f5f5;
+      --text-muted:#9ca3af;
+      --border:#262626;
+      --shadow:0 8px 26px rgba(0,0,0,.6);
     }
-    body.dark .bottom-nav { background:rgba(17,28,48,.94); }
+    body.dark .bottom-nav { background:rgba(10,10,10,.96); border-top-color:#262626; }
     body.dark .card { border-color:var(--border); }
     body.dark .btn-outline { background:var(--surface-2); }
-    body.dark .btn-success:hover { background:#19483d; }
-    body.dark .btn-danger:hover { background:#512b38; }
-    body.dark .modal-backdrop { background:rgba(0,0,0,.68); }
-    body.dark .pie-donut::after { box-shadow:0 2px 12px rgba(0,0,0,.25); }
+    body.dark .btn-success:hover { background:#14301f; }
+    body.dark .btn-danger:hover { background:#351515; }
+    body.dark .modal-backdrop { background:rgba(0,0,0,.82); }
+    body.dark .pie-donut::after { box-shadow:0 2px 12px rgba(0,0,0,.5); }
+    body.dark .modal { border:1px solid var(--border); }
+
     @media (max-width:480px) {
       .brand h1 { font-size:1.08rem; }
       .brand p { font-size:.68rem; }
@@ -496,14 +512,26 @@
       .pie-donut { width:138px; height:138px; flex-basis:138px; }
       .pie-donut::after { inset:27px; }
     }
-\n  </style>
+
+    .category-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+    .category-tile { min-width:0; border:1px solid var(--border); border-radius:14px; padding:12px 6px; background:var(--surface-2); color:var(--text); text-align:center; cursor:pointer; }
+    .category-tile .cat-icon { display:block; font-size:1.35rem; margin-bottom:6px; }
+    .category-tile .cat-name { display:block; font-size:.72rem; line-height:1.5; }
+    .category-tile:active { transform:scale(.97); }
+    @media(max-width:420px){ .category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;} }
+  </style>
+
+  <meta name="application-name" content="حساب‌یار">
+  <meta name="apple-mobile-web-app-title" content="حساب‌یار">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
 </head>
 <body>
 
 <div class="app-container">
   <header>
     <div class="brand">
-      <div class="brand-logo" aria-label="لوگوی خدایا">
+      <div class="brand-logo" aria-label="لوگوی حساب‌یار">
         <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
           <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs>
           <rect x="2" y="2" width="44" height="44" rx="15" fill="url(#logoGrad)"/>
@@ -856,14 +884,23 @@
   const STORAGE_KEY = 'hesabyar_app_data_v1';
 
   const CATEGORIES = [
-    { id: 'food', name: 'خوراک و رستوران', icon: '🍔' },
-    { id: 'transport', name: 'حمل‌ونقل', icon: '🚗' },
-    { id: 'shopping', name: 'خرید و پوشاک', icon: '🛍️' },
-    { id: 'bills', name: 'قبوض و اینترنت', icon: '⚡' },
-    { id: 'installment', name: 'قسط و وام', icon: '🗓️' },
-    { id: 'health', name: 'سلامت و دارو', icon: '💊' },
+    { id: 'home', name: 'خانه', icon: '🏠' },
+    { id: 'transport', name: 'حمل‌ونقل', icon: '🚙' },
+    { id: 'food', name: 'غذا و نوشیدنی', icon: '🍽️' },
+    { id: 'health', name: 'سلامت و زیبایی', icon: '💗' },
+    { id: 'shopping', name: 'خرید', icon: '🛍️' },
+    { id: 'bills', name: 'قبوض و اشتراک‌ها', icon: '🧾' },
+    { id: 'travel', name: 'سفر', icon: '✈️' },
+    { id: 'education', name: 'آموزش', icon: '🎓' },
+    { id: 'leisure', name: 'تفریح و سرگرمی', icon: '🎉' },
+    { id: 'savings', name: 'پس‌انداز و سرمایه‌گذاری', icon: '🌱' },
+    { id: 'gifts', name: 'هدیه و خیریه', icon: '🎁' },
+    { id: 'family', name: 'خانواده', icon: '👨‍👩‍👧‍👦' },
+    { id: 'business', name: 'کار و کسب‌وکار', icon: '💼' },
+    { id: 'repairs', name: 'تعمیرات', icon: '🛠️' },
+    { id: 'installment', name: 'اقساط و وام', icon: '🗓️' },
     { id: 'salary', name: 'حقوق و درآمد', icon: '💰' },
-    { id: 'other', name: 'سایر', icon: '📌' }
+    { id: 'other', name: 'متفرقه', icon: '📌' }
   ];
 
   function getDefaultData() {
@@ -881,8 +918,8 @@
         { id: 2, title: 'وام بانک', monthlyAmount: 3200000, totalMonths: 24, paidMonths: 10, dueDay: 15 }
       ],
       friends: [
-        { id: 1, name: 'سارا', balance: 350000 }, // positive = owes me
-        { id: 2, name: 'محمد', balance: -150000 } // negative = I owe him
+        { id: 1, name: 'سارا', balance: 350000 },
+        { id: 2, name: 'محمد', balance: -150000 }
       ],
       splits: [
         { id: 1, title: 'کافه با دوستان', totalAmount: 700000, payer: 'me', participants: ['me', '1'], share: 350000, date: today }
@@ -1069,11 +1106,9 @@
     checked.forEach(pid => {
       if (pid === payer) return;
       if (payer === 'me') {
-        // friend owes me
         const f = state.friends.find(x => String(x.id) === pid);
         if (f) f.balance += share;
       } else if (pid === 'me') {
-        // I owe the payer friend
         const f = state.friends.find(x => String(x.id) === payer);
         if (f) f.balance -= share;
       }
@@ -1170,7 +1205,6 @@
       ? `باقیمانده بودجه: ${formatMoney(rem)}`
       : `از سقف بودجه ${formatMoney(Math.abs(rem))} عبور کرده‌اید!`;
 
-    // Category chart
     const catTotals = {};
     state.transactions.filter(t => t.type === 'expense').forEach(t => {
       catTotals[t.cat] = (catTotals[t.cat] || 0) + t.amount;
@@ -1197,12 +1231,11 @@
       }).join('');
     }
 
-    // Expense category doughnut chart
     const pieDiv = document.getElementById('dash-pie-chart');
     if (!entries.length || totalExpense <= 0) {
       pieDiv.innerHTML = '<div class="empty-state">برای نمایش نمودار، ابتدا هزینه‌ای ثبت کنید.</div>';
     } else {
-      const palette = ['#7c6cf2','#22c5a5','#f59e0b','#ef6b83','#38a4dc','#a78bfa','#84cc16','#f97316'];
+      const palette = ['#a855f7','#22c55e','#f59e0b','#ef4444','#eab308','#ec4899','#84cc16','#f97316'];
       let angle = 0;
       const slices = entries.map(([cid, amt], idx) => {
         const sweep = (amt / totalExpense) * 360;
@@ -1222,7 +1255,6 @@
         </div>`;
     }
 
-    // Active installments preview
     const instDiv = document.getElementById('dash-installments-list');
     const activeInst = state.installments.filter(i => i.paidMonths < i.totalMonths);
     if (activeInst.length === 0) {
@@ -1244,7 +1276,6 @@
       `).join('');
     }
 
-    // Recent transactions
     const recDiv = document.getElementById('dash-recent-tx');
     if (state.transactions.length === 0) {
       recDiv.innerHTML = '<div class="empty-state">تراکنشی ثبت نشده است.</div>';
