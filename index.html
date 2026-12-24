@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مدیریت هزینه، اقساط و دنگ (نسخه مستقل)</title>
+  <title>حساب‌یار | مدیریت مالی شخصی</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -455,20 +455,71 @@
       color: var(--text-muted);
       font-size: 0.88rem;
     }
-  </style>
+
+    .brand-logo { width:48px; height:48px; border-radius:16px; background:transparent; box-shadow:0 8px 20px rgba(79,70,229,.24); overflow:hidden; }
+    .brand-logo svg { width:100%; height:100%; display:block; }
+    .header-actions { align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+    .theme-toggle { white-space:nowrap; }
+    .pie-chart-wrap { border-top:1px solid var(--border); margin-top:18px; padding-top:16px; }
+    .pie-title { margin-bottom:12px; }
+    .pie-chart-content { display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap; }
+    .pie-donut { width:156px; height:156px; border-radius:50%; position:relative; flex:0 0 156px; box-shadow:inset 0 0 0 1px rgba(100,116,139,.12); }
+    .pie-donut::after { content:""; position:absolute; inset:31px; border-radius:50%; background:var(--surface); box-shadow:0 2px 12px rgba(0,0,0,.06); }
+    .pie-center { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; pointer-events:none; }
+    .pie-center strong { font-size:.9rem; }
+    .pie-center span { color:var(--text-muted); font-size:.68rem; }
+    .pie-legend { min-width:140px; flex:1; }
+    .pie-legend-row { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.76rem; margin:7px 0; }
+    .pie-legend-name { display:flex; align-items:center; gap:7px; min-width:0; }
+    .pie-swatch { width:10px; height:10px; border-radius:3px; flex:0 0 10px; }
+    body.dark {
+      --bg:#0b1120; --surface:#111c30; --surface-2:#1a2940;
+      --primary:#9b8cff; --primary-light:#29264a; --primary-dark:#8170f2;
+      --success:#34d399; --success-bg:#12352f; --danger:#fb7185; --danger-bg:#3a202b;
+      --warning:#fbbf24; --warning-bg:#3b3020; --text:#e5edf8; --text-muted:#9aabc2;
+      --border:#263750; --shadow:0 8px 26px rgba(0,0,0,.22);
+    }
+    body.dark .bottom-nav { background:rgba(17,28,48,.94); }
+    body.dark .card { border-color:var(--border); }
+    body.dark .btn-outline { background:var(--surface-2); }
+    body.dark .btn-success:hover { background:#19483d; }
+    body.dark .btn-danger:hover { background:#512b38; }
+    body.dark .modal-backdrop { background:rgba(0,0,0,.68); }
+    body.dark .pie-donut::after { box-shadow:0 2px 12px rgba(0,0,0,.25); }
+    @media (max-width:480px) {
+      .brand h1 { font-size:1.08rem; }
+      .brand p { font-size:.68rem; }
+      .brand-logo { width:43px; height:43px; }
+      .header-actions { gap:5px; }
+      .header-actions .btn { padding:8px 9px; font-size:.72rem; }
+      .pie-chart-content { gap:12px; }
+      .pie-donut { width:138px; height:138px; flex-basis:138px; }
+      .pie-donut::after { inset:27px; }
+    }
+\n  </style>
 </head>
 <body>
 
 <div class="app-container">
   <header>
     <div class="brand">
-      <div class="brand-logo">ت</div>
+      <div class="brand-logo" aria-label="لوگوی خدایا">
+        <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+          <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs>
+          <rect x="2" y="2" width="44" height="44" rx="15" fill="url(#logoGrad)"/>
+          <path d="M12 17.5h23a2.5 2.5 0 0 1 2.5 2.5v13a2.5 2.5 0 0 1-2.5 2.5H13a3 3 0 0 1-3-3V16a4 4 0 0 1 4-4h18" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 19h27v8h-8a4 4 0 0 1 0-8" fill="none" stroke="white" stroke-width="2.8" stroke-linejoin="round"/>
+          <circle cx="30" cy="23" r="1.7" fill="white"/>
+          <path d="m18 8 1.5 3.5L23 13l-3.5 1.5L18 18l-1.5-3.5L13 13l3.5-1.5z" fill="#fde68a"/>
+        </svg>
+      </div>
       <div>
-        <h1>حساب‌یار مالی</h1>
-        <p>مدیریت هزینه، اقساط و حساب دوستان</p>
+        <h1>حساب‌یار</h1>
+        <p>همراه هوشمند مدیریت پول و حساب‌وکتاب</p>
       </div>
     </div>
     <div class="header-actions">
+      <button class="btn btn-outline btn-sm theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="تغییر تم">🌙 تم تاریک</button>
       <button class="btn btn-primary btn-sm" onclick="openModal('txModal')">+ ثبت هزینه</button>
     </div>
   </header>
@@ -514,6 +565,10 @@
           <div class="section-title">هزینه‌ها بر اساس دسته‌بندی</div>
         </div>
         <div id="dash-cat-chart"></div>
+        <div class="pie-chart-wrap">
+          <div class="section-title pie-title">نمای کلی سهم هزینه‌ها</div>
+          <div id="dash-pie-chart" class="pie-chart-content"></div>
+        </div>
       </div>
 
       <div class="card" style="margin-bottom:0;">
@@ -837,6 +892,17 @@
 
   let state = loadData();
 
+  function applyTheme(theme) {
+    document.body.classList.toggle('dark', theme === 'dark');
+    const btn = document.getElementById('theme-toggle');
+    if (btn) btn.innerHTML = theme === 'dark' ? '☀️ تم روشن' : '🌙 تم تاریک';
+    try { localStorage.setItem('hesabyar-theme', theme); } catch (e) {}
+  }
+
+  function toggleTheme() {
+    applyTheme(document.body.classList.contains('dark') ? 'light' : 'dark');
+  }
+
   function loadData() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -1131,6 +1197,31 @@
       }).join('');
     }
 
+    // Expense category doughnut chart
+    const pieDiv = document.getElementById('dash-pie-chart');
+    if (!entries.length || totalExpense <= 0) {
+      pieDiv.innerHTML = '<div class="empty-state">برای نمایش نمودار، ابتدا هزینه‌ای ثبت کنید.</div>';
+    } else {
+      const palette = ['#7c6cf2','#22c5a5','#f59e0b','#ef6b83','#38a4dc','#a78bfa','#84cc16','#f97316'];
+      let angle = 0;
+      const slices = entries.map(([cid, amt], idx) => {
+        const sweep = (amt / totalExpense) * 360;
+        const start = angle; angle += sweep;
+        return { cid, amt, pct: Math.round((amt / totalExpense) * 100), color: palette[idx % palette.length], start, end: angle };
+      });
+      const gradient = slices.map(x => `${x.color} ${x.start}deg ${x.end}deg`).join(', ');
+      pieDiv.innerHTML = `
+        <div class="pie-donut" style="background:conic-gradient(${gradient})">
+          <div class="pie-center"><strong>${formatMoney(totalExpense).replace(' تومان','')}</strong><span>کل هزینه‌ها</span></div>
+        </div>
+        <div class="pie-legend">
+          ${slices.map(x => {
+            const c = getCat(x.cid);
+            return `<div class="pie-legend-row"><span class="pie-legend-name"><i class="pie-swatch" style="background:${x.color}"></i><span>${c.icon} ${c.name}</span></span><strong>${x.pct.toLocaleString('fa-IR')}٪</strong></div>`;
+          }).join('')}
+        </div>`;
+    }
+
     // Active installments preview
     const instDiv = document.getElementById('dash-installments-list');
     const activeInst = state.installments.filter(i => i.paidMonths < i.totalMonths);
@@ -1314,6 +1405,9 @@
   }
 
   initSelects();
+  let savedTheme = 'light';
+  try { savedTheme = localStorage.getItem('hesabyar-theme') || 'light'; } catch (e) {}
+  applyTheme(savedTheme);
   renderAll();
 </script>
 </body>
